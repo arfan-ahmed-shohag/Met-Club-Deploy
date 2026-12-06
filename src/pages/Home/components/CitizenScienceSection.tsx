@@ -11,21 +11,24 @@ export default function CitizenScienceSection({
 
   const steps = [
     {
-      title: t("ফর্মটি খুলুন", "Open the form"),
-      text: t("নিচের বোতামে চাপ দিলেই জরিপ খুলবে।", "The button below opens the survey."),
-    },
-    {
-      title: t("পরিবারের তথ্য দিন", "Share household details"),
+      title: t("পর্যবেক্ষণ ও লিপিবদ্ধ করা", "Observe and record"),
       text: t(
-        "সদস্য সংখ্যা, আয়ের উৎস আর আপনার জেলা।",
-        "Family size, main income and your district.",
+        "সহজ আবহাওয়া-যন্ত্র ও শিশুবান্ধব পর্যবেক্ষণ উপকরণ দিয়ে বৃষ্টিপাত, আবহাওয়ার অবস্থা এবং এলাকায় চোখে পড়া বিপদের লক্ষণ।",
+        "Rainfall, weather conditions and locally visible hazard indicators, using simple meteorological instruments and child-friendly observation tools.",
       ),
     },
     {
-      title: t("জমা দিন", "Submit"),
+      title: t("নথিভুক্ত ও বিশ্লেষণ করা", "Document and analyse"),
       text: t(
-        "আপনার তথ্য দুর্যোগ প্রস্তুতির পরিকল্পনায় কাজে লাগবে।",
-        "Your answers help plan for disaster preparedness.",
+        "সংগৃহীত তথ্য নথিভুক্ত করে শেখার উদ্দেশ্যে বিশ্লেষণ করা হবে।",
+        "The collected information is documented and analysed for learning purposes.",
+      ),
+    },
+    {
+      title: t("পূর্বাভাসের সঙ্গে তুলনা করা", "Compare with forecasts"),
+      text: t(
+        "সংশ্লিষ্ট কর্তৃপক্ষের দেওয়া সরকারি আবহাওয়া পূর্বাভাস ও আগাম সতর্কবার্তার সঙ্গে মিলিয়ে দেখা।",
+        "Checked against official weather forecasts and early warning information issued by relevant authorities.",
       ),
     },
   ];
@@ -52,18 +55,21 @@ export default function CitizenScienceSection({
             <div>
               <p className="inline-flex items-center gap-2 rounded-full bg-red-100 px-4 py-1.5 text-sm font-bold text-red-700">
                 <Users size={16} aria-hidden="true" />
-                {t("আপনিও হতে পারেন বিজ্ঞানী", "Anyone can be a scientist")}
+                {t("স্কুলভিত্তিক মেট ক্লাব", "School-based MET Clubs")}
               </p>
               <h2
                 id="home-citizen-science-title"
                 className="mt-4 text-[32px] font-black leading-tight text-red-950 sm:text-[40px]"
               >
-                {t("সিটিজেন সায়েন্স", "Citizen Science")}
+                {t(
+                  "মেট ক্লাবের মাধ্যমে সিটিজেন সায়েন্স",
+                  "Citizen Science through MET Club",
+                )}
               </h2>
               <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-700 sm:text-lg">
                 {t(
-                  "আপনার পরিবার ও এলাকার তথ্য দিয়ে জলবায়ু ঝুঁকি বুঝতে আমাদের সাহায্য করুন। সবার দেওয়া তথ্য মিলে তৈরি হবে আরও ভালো আগাম প্রস্তুতির পরিকল্পনা।",
-                  "Help us understand climate risk by sharing information about your household and area. Together, everyone's answers build better plans to prepare early.",
+                  "এই প্রকল্প স্কুলভিত্তিক মেটেরোলজি ক্লাবের (মেট ক্লাব) মাধ্যমে সিটিজেন সায়েন্সকে এগিয়ে নেবে। এতে শিশু ও তরুণরা নিয়মিত ও পদ্ধতিগতভাবে আবহাওয়া পর্যবেক্ষণ, পরিবেশ পর্যবেক্ষণ এবং কমিউনিটিভিত্তিক ঝুঁকি মূল্যায়নে যুক্ত হবে।",
+                  "The project will promote citizen science through school-based Meteorology Clubs (MET Clubs), engaging children and young people in systematic weather observation, environmental monitoring and community-based risk assessment.",
                 )}
               </p>
 
@@ -115,11 +121,11 @@ export default function CitizenScienceSection({
                     {t("সিটিজেন সায়েন্স", "Citizen Science")}
                   </p>
                   <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                    {t("জরিপ", "Survey")}
+                    {t("পর্যবেক্ষণ", "Observation")}
                   </span>
                 </div>
                 <div className="mt-5 space-y-4">
-                  {[t("নাম", "Name"), t("পরিবারের সদস্য সংখ্যা", "Family members")].map(
+                  {[t("বৃষ্টিপাত (মিমি)", "Rainfall (mm)"), t("আবহাওয়ার অবস্থা", "Weather conditions")].map(
                     (label) => (
                       <div key={label}>
                         <p className="text-xs font-bold text-slate-500">{label}</p>
@@ -129,13 +135,13 @@ export default function CitizenScienceSection({
                   )}
                   <div>
                     <p className="text-xs font-bold text-slate-500">
-                      {t("জেলা", "District")}
+                      {t("পূর্বাভাসের সঙ্গে মিলেছে?", "Matches the forecast?")}
                     </p>
                     <div className="mt-2 space-y-2">
                       {[
-                        t("পটুয়াখালী", "Patuakhali"),
-                        t("গাইবান্ধা", "Gaibandha"),
-                        t("চট্টগ্রাম", "Chattogram"),
+                        t("হ্যাঁ", "Yes"),
+                        t("আংশিক", "Partly"),
+                        t("না", "No"),
                       ].map((district, index) => (
                         <div
                           key={district}
