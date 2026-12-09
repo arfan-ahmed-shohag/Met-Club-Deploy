@@ -67,6 +67,8 @@ export default function HeaderNavigation({
   const currentPage = getHeaderNavigationState(pathname);
   const linkClass =
     "header-navigation-link flex items-center gap-2 px-3 py-2 text-sm font-semibold leading-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600";
+  // Top-level desktop items: tighter padding until 2xl so the row fits at 1280px.
+  const desktopLinkClass = `${linkClass} whitespace-nowrap xl:px-2 2xl:px-3`;
   const dropdownLinkClass = `${linkClass} rounded-md duration-200 hover:bg-red-50 focus-visible:bg-red-50`;
   const panelClass = "rounded-xl border border-red-100 bg-white p-2 shadow-xl";
 
@@ -281,7 +283,7 @@ export default function HeaderNavigation({
         aria-current={currentPage.section === name ? "true" : undefined}
         data-active={currentPage.section === name}
         onClick={() => setActiveMenu(activeMenu === name ? null : name)}
-        className={`${linkClass} whitespace-nowrap`}
+        className={desktopLinkClass}
       >
         {label}
         <ChevronDown
@@ -359,7 +361,7 @@ export default function HeaderNavigation({
                 currentPage.section === "about" ? "page" : undefined
               }
               data-active={currentPage.section === "about"}
-              className={`${linkClass} whitespace-nowrap`}
+              className={desktopLinkClass}
             >
               {isEnglish ? "About MET Club" : "মেট ক্লাব সম্পর্কে"}
             </Link>
@@ -378,7 +380,7 @@ export default function HeaderNavigation({
                 currentPage.section === "anticipatory" &&
                 currentPage.path === "/anticipatory-action"
               }
-              className={`${linkClass} whitespace-nowrap`}
+              className={desktopLinkClass}
             >
               {isEnglish
                 ? "Child Friendly Anticipatory Action"
@@ -390,7 +392,7 @@ export default function HeaderNavigation({
             <a
               href="http://game.meteorologyclub.com/"
               onClick={closeNavigation}
-              className={linkClass}
+              className={desktopLinkClass}
             >
               {isEnglish ? "Games" : "গেমস"}
             </a>
@@ -402,7 +404,7 @@ export default function HeaderNavigation({
               target="_blank"
               rel="noreferrer"
               onClick={closeNavigation}
-              className={`${linkClass} whitespace-nowrap`}
+              className={desktopLinkClass}
             >
               {isEnglish ? "Citizen Science Portal" : "সিটিজেন সায়েন্স পোর্টাল"}
             </a>

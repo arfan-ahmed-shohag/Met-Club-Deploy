@@ -355,7 +355,7 @@ export default function TopNav({ title }: TopNavProps) {
                       )}
                     </span>
                     <span
-                      className="hidden max-w-40 truncate font-semibold sm:block"
+                      className="hidden max-w-40 truncate font-semibold 2xl:block"
                       style={{ color: "#222221", fontSize: "0.9rem" }}
                     >
                       {user.fullName}
