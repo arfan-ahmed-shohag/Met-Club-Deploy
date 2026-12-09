@@ -9,30 +9,6 @@ export default function CitizenScienceSection({
 }): JSX.Element {
   const t = (bn: string, en: string) => (isEnglish ? en : bn);
 
-  const steps = [
-    {
-      title: t("পর্যবেক্ষণ ও লিপিবদ্ধ করা", "Observe and record"),
-      text: t(
-        "সহজ আবহাওয়া-যন্ত্র ও শিশুবান্ধব পর্যবেক্ষণ উপকরণ দিয়ে বৃষ্টিপাত, আবহাওয়ার অবস্থা এবং এলাকায় চোখে পড়া বিপদের লক্ষণ।",
-        "Rainfall, weather conditions and locally visible hazard indicators, using simple meteorological instruments and child-friendly observation tools.",
-      ),
-    },
-    {
-      title: t("নথিভুক্ত ও বিশ্লেষণ করা", "Document and analyse"),
-      text: t(
-        "সংগৃহীত তথ্য নথিভুক্ত করে শেখার উদ্দেশ্যে বিশ্লেষণ করা হবে।",
-        "The collected information is documented and analysed for learning purposes.",
-      ),
-    },
-    {
-      title: t("পূর্বাভাসের সঙ্গে তুলনা করা", "Compare with forecasts"),
-      text: t(
-        "সংশ্লিষ্ট কর্তৃপক্ষের দেওয়া সরকারি আবহাওয়া পূর্বাভাস ও আগাম সতর্কবার্তার সঙ্গে মিলিয়ে দেখা।",
-        "Checked against official weather forecasts and early warning information issued by relevant authorities.",
-      ),
-    },
-  ];
-
   return (
     <section
       id="citizen-science"
@@ -72,23 +48,6 @@ export default function CitizenScienceSection({
                   "The project will promote citizen science through school-based Meteorology Clubs (MET Clubs), engaging children and young people in systematic weather observation, environmental monitoring and community-based risk assessment.",
                 )}
               </p>
-
-              <ol className="mt-8 space-y-4">
-                {steps.map((step, index) => (
-                  <li key={step.title} className="flex gap-4">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-red-700 text-base font-black text-white shadow-md shadow-red-900/20">
-                      {isEnglish
-                        ? index + 1
-                        : (index + 1).toLocaleString("bn-BD")}
-                    </span>
-                    <div>
-                      <p className="font-bold text-red-950">{step.title}</p>
-                      <p className="text-sm text-slate-600">{step.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-
               <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
                 <a
                   href={CITIZEN_SCIENCE_URL}
