@@ -57,6 +57,13 @@ function requestErrors(error: unknown): Record<string, string> {
   if (error instanceof Error && error.message === "Session changed") return {};
   if (isAxiosError(error) && error.response?.data.errors)
     return error.response.data.errors;
+  // The API's "too many attempts" message (rate limit).
+  if (
+    isAxiosError(error) &&
+    error.response?.status === 429 &&
+    typeof error.response.data?.errorMessage === "string"
+  )
+    return { root: error.response.data.errorMessage };
   return { root: "আপডেট করা যায়নি। আবার চেষ্টা করুন।" };
 }
 
@@ -88,6 +95,8 @@ function errorMessage(message: string, isEnglish: boolean) {
     "বর্তমান পাসওয়ার্ড সঠিক নয়": "Current password is incorrect.",
     "পাসওয়ার্ড পরিবর্তিত হয়েছে। আবার চেষ্টা করুন":
       "Your password has changed. Please try again.",
+    "অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।":
+      "Too many attempts. Please wait a few minutes and try again.",
     "JPG, PNG অথবা WebP ছবি নির্বাচন করুন": "Choose a JPG, PNG or WebP image.",
     "সঠিক JPG, PNG অথবা WebP ছবি নির্বাচন করুন":
       "Choose a valid JPG, PNG or WebP image.",

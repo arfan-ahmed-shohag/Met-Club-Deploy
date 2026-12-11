@@ -32,7 +32,6 @@ export interface IUser {
   division?: string;
   district?: string;
   thana?: string;
-  profileImg?: string;
 }
 
 type RegistrationFormValues = IUser & {
@@ -106,7 +105,6 @@ export default function Registration() {
       division: isOtherLocation ? "Others" : selectedDivision?.name,
       district: isOtherLocation ? "Others" : selectedDistrict?.name,
       thana: isOtherLocation ? "Others" : data.thana,
-      profileImg: data.profileImg?.trim() || undefined,
     };
     try {
       const res = await axios.post("/user", {
