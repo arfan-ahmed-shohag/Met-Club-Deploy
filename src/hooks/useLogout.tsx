@@ -12,7 +12,8 @@ export default function useLogout() {
   const logout = useCallback(async () => {
     const version = getSessionVersion();
     try {
-      const res = await axios("/auth/logout");
+      // POST: the API no longer signs out on GET, so links on other sites cannot.
+      const res = await axios.post("/auth/logout");
       if (version !== getSessionVersion()) return;
       if (res.data.success) {
         toast.success("সফলভাবে লগআউট হয়েছে!", { id: "logout" });
