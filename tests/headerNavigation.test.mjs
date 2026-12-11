@@ -7,11 +7,11 @@ const source = readFileSync(new URL('../src/utils/headerNavigation.ts', import.m
 const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
 const { getHeaderNavigationState, getHeaderChapterLinks } = await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`);
 
-test('About is current only on the Bangla and English home routes and aliases', () => {
-    for (const path of ['/', '/en', '/en/', '/about', '/en/about/']) {
+test('About is current only on the Bangla and English about pages, not on the home page', () => {
+    for (const path of ['/about', '/about/', '/en/about', '/en/about/?x=1#team']) {
         assert.equal(getHeaderNavigationState(path).section, 'about', path);
     }
-    for (const path of ['/profile', '/en/profile', '/unknown', '/english']) {
+    for (const path of ['/', '/en', '/en/', '/profile', '/en/profile', '/unknown', '/english', '/about-us']) {
         assert.equal(getHeaderNavigationState(path).section, null, path);
     }
 });
