@@ -1,0 +1,58 @@
+export type HomeVideo = {
+  id: number;
+  tutorialNumber: number;
+  name: string;
+  title: string;
+  thumbnailImage: string;
+  videoLink: string;
+};
+
+export type Chapter = {
+  id: number;
+  title: string;
+  image: string;
+  borderColor?: string;
+};
+
+export const chapterDescriptions: Record<number, { bn: string; en: string }> = {
+  1: {
+    bn: "আবহাওয়া ও জলবায়ুর পার্থক্য এবং আমাদের চারপাশের পরিবর্তন চিনে নাও।",
+    en: "Understand weather, climate, and the changes we see around us.",
+  },
+  2: {
+    bn: "পূর্বাভাস কেন বদলাতে পারে এবং অনিশ্চয়তার মাঝেও কীভাবে প্রস্তুত থাকতে হয় জানো।",
+    en: "Learn why forecasts can change and how to prepare when outcomes are uncertain.",
+  },
+  3: {
+    bn: "বাষ্পীভবন থেকে বৃষ্টিপানির চক্র কীভাবে কাজ করে আবিষ্কার করো।",
+    en: "Discover how water moves through evaporation, clouds, and rain.",
+  },
+  4: {
+    bn: "নদী, পানির প্রবাহ আর তোমার এলাকার সঙ্গে তাদের সম্পর্ক বুঝে নাও।",
+    en: "Explore rivers, water flow, and how they shape your local area.",
+  },
+  5: {
+    bn: "বন্যার কারণ, আগাম সংকেত এবং নিরাপদ থাকার উপায় শিখে নাও।",
+    en: "Learn what causes floods, how to spot warnings, and how to stay safe.",
+  },
+  6: {
+    bn: "স্কুল দুর্যোগ ব্যবস্থাপনা কমিটি কীভাবে সবাইকে প্রস্তুত রাখে জানো।",
+    en: "See how a school disaster management committee helps everyone prepare.",
+  },
+  7: {
+    bn: "স্কুলের ঝুঁকি চিহ্নিত করে নিরাপদ করার উপায় খুঁজে বের করো।",
+    en: "Identify hazards at school and find practical ways to make it safer.",
+  },
+  8: {
+    bn: "স্থানীয় অভিজ্ঞতা ও ঐতিহ্যবাহী জ্ঞান থেকে দুর্যোগ মোকাবিলা শিখো।",
+    en: "Learn how local experience and traditional knowledge help communities.",
+  },
+  9: {
+    bn: "ঘূর্ণিঝড়ের সংকেত বুঝে আগে থেকেই নিরাপদ হওয়ার প্রস্তুতি নাও।",
+    en: "Understand cyclone warnings and get ready to move to safety.",
+  },
+  10: {
+    bn: "জরুরি সময়ে দরকারি জিনিস নিয়ে নিজের Go-Bag তৈরি করো।",
+    en: "Build a Go-Bag with the essentials you may need in an emergency.",
+  },
+};

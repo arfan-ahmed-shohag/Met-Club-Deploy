@@ -1,12 +1,7 @@
-import axios from "axios";
-
-const instance = axios.create({
-    baseURL: "http://119.15.153.74/api/api/v1",
-    withCredentials: true,
-});
+import { publicApi } from "../lib/api";
 
 const axiosPublic = () => {
-    return instance
-}
+  return publicApi;
+};
 
 export default axiosPublic;
