@@ -1,0 +1,12 @@
+# Only what the image build needs goes to the Docker daemon.
+# .env.production stays: Vite reads VITE_API_URL from it.
+.git
+.github
+.claude
+.vscode
+node_modules
+dist
+tests
+docs
+*.local
+*.md
