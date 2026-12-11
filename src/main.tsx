@@ -6,6 +6,8 @@ import router from "./routes/router.tsx";
 import { Toaster } from "react-hot-toast";
 import { getStoredLocale } from "./utils/language";
 import { recordSiteVisit } from "./utils/visitTracker";
+import { getAuthSnapshot } from "./lib/authSession";
+import { restoreSession } from "./lib/sessionRestore";
 import "sweetalert2/dist/sweetalert2.min.css";
 
 const htmlElement = document.documentElement;
@@ -32,6 +34,9 @@ const nukeDarkReader = () => {
 
 nukeDarkReader();
 recordSiteVisit();
+// The access token is kept only in memory: restore the session from the
+// refresh cookie when this browser was signed in.
+if (getAuthSnapshot().isRestoring) void restoreSession();
 
 const observer = new MutationObserver(() => {
   nukeDarkReader();
