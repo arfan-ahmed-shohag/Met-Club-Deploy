@@ -13,6 +13,9 @@ type ClubMember = {
   imageFile?: File;
 };
 
+/** A member as sent to the API: a new photo is referenced by its index in "images". */
+type MemberPayload = Omit<ClubMember, "imageFile"> & { imageIndex?: number };
+
 export default function CreateSchool() {
   const [searchParams] = useSearchParams();
   const id = searchParams.get("id");
@@ -53,7 +56,7 @@ export default function CreateSchool() {
             descEn: school.descEn,
           });
           setMembers(
-            school.members.map((m: any) => ({
+            school.members.map((m: ClubMember) => ({
               nameBn: m.nameBn,
               nameEn: m.nameEn,
               classBn: m.classBn,
@@ -61,7 +64,7 @@ export default function CreateSchool() {
               image: m.image,
             })),
           );
-        } catch (err) {
+        } catch {
           toast.error("Failed to load school data");
         } finally {
           setIsLoading(false);
@@ -124,7 +127,7 @@ export default function CreateSchool() {
     const images: File[] = [];
 
     const processedMembers = members.map((m) => {
-      const processed: any = {
+      const processed: MemberPayload = {
         nameBn: m.nameBn,
         nameEn: m.nameEn,
         classBn: m.classBn,
@@ -161,7 +164,7 @@ export default function CreateSchool() {
         toast.success("School created successfully");
       }
       navigate("/admin/schools"); // We'll update the route for this later
-    } catch (err) {
+    } catch {
       toast.error("An error occurred while saving");
     } finally {
       setIsLoading(false);

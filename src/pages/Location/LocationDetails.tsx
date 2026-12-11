@@ -55,7 +55,7 @@ export default function LocationDetails() {
         try {
           const res = await axiosInstance.get(`/schools?location=${id}`);
           setSchools(res.data.data || []);
-        } catch (err) {
+        } catch {
           toast.error("তথ্য লোড করতে সমস্যা হয়েছে");
         } finally {
           setIsLoading(false);
