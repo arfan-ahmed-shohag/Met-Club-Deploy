@@ -4,7 +4,7 @@ name: Deploy React App
 on:
   push:
     branches:
-      - deploy
+      - main
 
 concurrency:
   group: met-club-frontend-production
@@ -33,9 +33,11 @@ jobs:
 
             cd ~/Met_Club/frontend
 
-            git fetch origin deploy
-            git checkout deploy
-            git reset --hard origin/deploy
+            # Deploy main, the production branch. -B points the local main at
+            # origin/main, so a server still on the old deploy branch switches;
+            # -f drops local edits, as the old reset --hard did.
+            git fetch origin main
+            git checkout -f -B main origin/main
 
             pnpm install --frozen-lockfile
             pnpm run build
