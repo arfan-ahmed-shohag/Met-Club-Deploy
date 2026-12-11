@@ -55,7 +55,7 @@ export default function EnglishLocationDetails() {
         try {
           const res = await axiosInstance.get(`/schools?location=${id}`);
           setSchools(res.data.data || []);
-        } catch (err) {
+        } catch {
           toast.error("Failed to load information");
         } finally {
           setIsLoading(false);
