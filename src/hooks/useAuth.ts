@@ -14,7 +14,9 @@ export default function useAuth() {
   }, [state.accessToken, state.user, state.error]);
   return {
     ...state,
-    isAuthenticated: Boolean(state.accessToken),
+    // While the session is being restored, pages show their loading state
+    // rather than the signed-out one.
+    isAuthenticated: Boolean(state.accessToken) || state.isRestoring,
     reloadUser: loadCurrentUser,
   };
 }
