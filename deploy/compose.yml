@@ -1,0 +1,12 @@
+# Production site on the VPS. The server keeps only this file (in
+# ~/Met_Club/deploy/frontend; CI copies it there on every deploy) and runs the
+# image. It has no data of its own, so it needs no volume.
+name: met-club-frontend
+
+services:
+  frontend:
+    image: ghcr.io/arfan-ahmed-shohag/met-club-frontend:${IMAGE_TAG:-latest}
+    restart: unless-stopped
+    # Bound to loopback: only the host's nginx can reach it.
+    ports:
+      - "127.0.0.1:8080:8080"
