@@ -1,22 +1,336 @@
-@font-face {
-  font-family: 'Nikosh';
-  src: url('/fonts/Nikosh.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Nikosh";
+  src: url("./assets/fonts/Nikosh.woff2") format("woff2");
+  font-display: swap;
+  /* Keep the fallback legible on devices without Nirmala UI. */
+  size-adjust: 145%;
+  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
+}
+
+/* The original Windows sans-serif stack used these faces for spaces between Bengali words. */
+@font-face {
+  font-family: "Arial Spaces";
+  src: local("Arial");
+  font-weight: 100 500;
+  unicode-range: U+0020, U+00A0;
+}
+
+@font-face {
+  font-family: "Arial Spaces";
+  src: local("Arial Bold");
+  font-weight: 600 700;
+  unicode-range: U+0020, U+00A0;
+}
+
+@font-face {
+  font-family: "Arial Spaces";
+  src: local("Arial Black");
+  font-weight: 800 900;
+  unicode-range: U+0020, U+00A0;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato-Italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Lato";
+  src: url("/fonts/Lato-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+@theme {
+  --font-sans: "Lato", "Nirmala UI", "Nikosh", sans-serif;
+  --color-red-50: #fff7f5;
+  --color-red-100: #f9e7e4;
+  --color-red-200: #f0d0cb;
+  --color-red-300: #d1ccbd;
+  --color-red-400: #ed806c;
+  --color-red-500: #fc4c02;
+  --color-red-600: #da291c;
+  --color-red-700: #c3231a;
+  --color-red-800: #9a3324;
+  --color-red-900: #40302d;
+  --color-red-950: #222221;
+  --color-orange-500: #fc4c02;
+  --color-amber-500: #f2a900;
+  --color-teal-600: #009ca6;
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+.chapter-slider {
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chapter-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.chapter-slider > a {
+  scroll-snap-align: start;
+}
+
+@keyframes galleryMarquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes galleryLightboxFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes galleryLightboxImageIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.gallery-lightbox-backdrop {
+  animation: galleryLightboxFadeIn 0.22s ease-out both;
+}
+
+.gallery-lightbox-image {
+  animation: galleryLightboxImageIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes videoModalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes videoModalFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes videoModalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes videoModalScaleOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+
+.gallery-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 4%,
+    #000 96%,
+    transparent
+  );
+}
+
+.gallery-marquee-track {
+  animation: galleryMarquee 52s linear infinite;
+  will-change: transform;
+}
+
+.gallery-marquee-track.gallery-marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 58s;
+}
+
+.gallery-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-marquee-track {
+    animation: none;
+  }
+}
+
+.header-navigation,
+.header-navigation-link {
+  color: color-mix(in srgb, #9a3324 90%, transparent);
+}
+
+.header-navigation-link[data-active="true"] {
+  box-shadow: inset 0 -2px 0 #da291c;
+}
+
+.blog-quill .ql-toolbar.ql-snow,
+.blog-quill .ql-container.ql-snow {
+  border: 0;
+  font-family: inherit;
+}
+
+.blog-quill .ql-toolbar.ql-snow {
+  border-bottom: 1px solid var(--color-slate-300);
+}
+
+.blog-quill .ql-editor {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.blog-quill .editor-shell {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+}
+
+.blog-quill .editor-shell .ql-container {
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.blog-quill .ql-editor img,
+.blog-rich-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.blog-rich-content img {
+  display: block;
+  margin: 1.25rem auto;
+}
+
+.blog-rich-content {
+  overflow-wrap: anywhere;
+}
+
+.blog-featured-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.blog-rich-content p {
+  margin: 0 0 1rem;
+}
+
+.blog-rich-content ol,
+.blog-rich-content ul {
+  margin: 0 0 1rem;
+  padding-left: 1.5rem;
+}
+
+.blog-rich-content ol {
+  list-style: decimal;
+}
+
+.blog-rich-content ul,
+.blog-rich-content li[data-list="bullet"] {
+  list-style: disc;
+}
+
+.blog-rich-content a {
+  color: #9a3324;
+  text-decoration: underline;
+}
+
+:root:lang(bn) {
+  --font-sans: "Arial Spaces", "Lato", "Nirmala UI", "Nikosh", sans-serif;
+}
+
 body {
-  font-family: "Nikosh", sans-serif;
+  font-family: var(--font-sans);
 }
 
 .clipPath {
-  clip-path: polygon(0% 0%, 100% 0%, 100% 75%, 55% 75%, 50% 100%, 45% 75%, 0% 75%);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 75%,
+    55% 75%,
+    50% 100%,
+    45% 75%,
+    0% 75%
+  );
 }
 
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0);
@@ -28,7 +342,6 @@ body {
 }
 
 @keyframes float-delayed {
-
   0%,
   100% {
     transform: translateY(0);
@@ -58,16 +371,15 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background-color: #fca5a5;
+  background-color: #d1ccbd;
   border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background-color: #f87171;
+  background-color: #fc4c02;
 }
 
 @keyframes floatUpDown {
-
   0%,
   100% {
     transform: translateY(0px);
@@ -117,7 +429,7 @@ body {
 }
 
 .banner-pop {
-  animation: bannerPop 0.65s cubic-bezier(.34, 1.56, .64, 1) both 0.1s;
+  animation: bannerPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.1s;
 }
 
 .body-fade {
@@ -170,7 +482,6 @@ body {
 }
 
 @keyframes sparkle {
-
   0%,
   100% {
     opacity: 0.3;
@@ -252,7 +563,6 @@ body {
 }
 
 @keyframes topicFloat {
-
   0%,
   100% {
     transform: translateY(0px);
@@ -264,7 +574,6 @@ body {
 }
 
 @keyframes glowPulse {
-
   0%,
   100% {
     box-shadow: 0 0 0 0 transparent;
@@ -276,7 +585,7 @@ body {
 }
 
 .title-anim {
-  animation: fadeDown 0.6s cubic-bezier(.34, 1.56, .64, 1) both 0s;
+  animation: fadeDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both 0s;
 }
 
 .sub-anim {
@@ -284,21 +593,186 @@ body {
 }
 
 .topic-anim {
-  animation: cardPop 0.65s cubic-bezier(.34, 1.56, .64, 1) both 0.25s;
+  animation: cardPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.25s;
 }
 
 .btn-1 {
-  animation: cardPop 0.55s cubic-bezier(.34, 1.56, .64, 1) both 0.4s;
+  animation: cardPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.4s;
 }
 
 .btn-2 {
-  animation: cardPop 0.55s cubic-bezier(.34, 1.56, .64, 1) both 0.52s;
+  animation: cardPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.52s;
 }
 
 .btn-3 {
-  animation: cardPop 0.55s cubic-bezier(.34, 1.56, .64, 1) both 0.64s;
+  animation: cardPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both 0.64s;
 }
 
 .topic-float {
   animation: topicFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes heroDotPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.7);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+.hero-feature-dot {
+  animation: heroDotPulse 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-feature-dot {
+    animation: none;
+  }
+}
+
+/* Home Games card illustrations (GameArt.tsx) */
+@keyframes gameArtFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes gameArtSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gameArtWave {
+  to {
+    transform: translateX(-80px);
+  }
+}
+
+.game-art-float {
+  animation: gameArtFloat 3.2s ease-in-out infinite;
+}
+
+.game-art-spin {
+  animation: gameArtSpin 24s linear infinite;
+}
+
+.game-art-wave {
+  animation: gameArtWave 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-art-float,
+  .game-art-spin,
+  .game-art-wave {
+    animation: none;
+  }
+}
+
+@keyframes profileSkeletonShimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.profile-loading-shimmer {
+  background: linear-gradient(90deg, #f1f2f4 0%, #e4e7eb 45%, #f1f2f4 100%);
+  background-size: 200% 100%;
+  animation: profileSkeletonShimmer 1.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-loading-shimmer {
+    animation: none;
+  }
+}
+
+@keyframes aboutGlowDrift {
+  0%,
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(24px, -18px, 0) scale(1.08); }
+}
+
+.about-hero-glow {
+  position: absolute;
+  z-index: 11;
+  width: clamp(10rem, 26vw, 23rem);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  filter: blur(72px);
+  opacity: 0.2;
+  pointer-events: none;
+  animation: aboutGlowDrift 11s ease-in-out infinite;
+}
+
+.about-hero-glow-one {
+  top: 12%;
+  left: -8%;
+  background: #ef4444;
+}
+
+.about-hero-glow-two {
+  right: -8%;
+  bottom: 8%;
+  background: #fb923c;
+  animation-delay: -5.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-glow {
+    animation: none;
+  }
+}
+
+/* ── Admin shell: the Home page warm cream canvas behind admin pages ── */
+.admin-shell {
+  background-color: #fff7f5;
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(218, 41, 28, 0.08), transparent 40%),
+    radial-gradient(circle at 15% 100%, rgba(252, 76, 2, 0.07), transparent 42%),
+    radial-gradient(rgba(154, 51, 36, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px;
+  background-attachment: fixed;
+}
+
+/* Admin top bar: continues the sidebar's dark brown gradient (#40302d → #222221). */
+.admin-topbar {
+  background:
+    radial-gradient(circle at 0% 0%, rgba(218, 41, 28, 0.18), transparent 45%),
+    linear-gradient(90deg, #3a2c29 0%, #2c2826 55%, #222221 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(34, 34, 33, 0.18);
+}
+
+@keyframes adminAccountMenuIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.admin-account-menu {
+  animation: adminAccountMenuIn 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-account-menu {
+    animation: none;
+  }
 }

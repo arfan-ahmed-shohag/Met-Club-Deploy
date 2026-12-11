@@ -1,0 +1,46 @@
+
+name: Deploy React App
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: met-club-frontend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: SSH and Deploy
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USERNAME }}
+          key: ${{ secrets.VPS_SSH_KEY }}
+          script: |
+            set -e
+
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+            nvm use 24
+
+            corepack enable
+            corepack prepare pnpm@latest --activate
+
+            cd ~/Met_Club/frontend
+
+            # Deploy main, the production branch. -B points the local main at
+            # origin/main, so a server still on the old deploy branch switches;
+            # -f drops local edits, as the old reset --hard did.
+            git fetch origin main
+            git checkout -f -B main origin/main
+
+            pnpm install --frozen-lockfile
+            pnpm run build
+
+            rm -rf /var/www/met_club_frontend/*
+            cp -r dist/. /var/www/met_club_frontend/
