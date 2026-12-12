@@ -43,8 +43,8 @@
   },
   {
     "id": 7,
-    "title": "স্কুলের ঝুঁকি নিরূপণ",
-    "image": "/assets/chapters/chapter-7.webp",
+    "title": "বজ্রপাত",
+    "image": "/assets/chapters/lightning.webp",
     "borderColor": "#f472b6",
     "glowColor": "rgba(244,114,182,0.35)"
   },
