@@ -210,6 +210,7 @@ const chapterScenes = [
     image: chapterIllustration,
     scene: "১",
     sceneEn: "1",
+    title: { bn: "আবহাওয়া কী?", en: "What is weather?" },
     dialogues,
     dialoguesEn,
   },
@@ -217,6 +218,7 @@ const chapterScenes = [
     image: chapterTwoIllustration,
     scene: "২",
     sceneEn: "2",
+    title: { bn: "বদলে যাওয়া আবহাওয়া", en: "Weather keeps changing" },
     dialogues: chapterTwoDialogues,
     dialoguesEn: chapterTwoDialoguesEn,
   },
@@ -224,6 +226,7 @@ const chapterScenes = [
     image: chapterThreeIllustration,
     scene: "৩",
     sceneEn: "3",
+    title: { bn: "জলবায়ু কী?", en: "What is climate?" },
     dialogues: chapterThreeDialogues,
     dialoguesEn: chapterThreeDialoguesEn,
   },
@@ -315,6 +318,11 @@ const bubbleTextPosition: Record<Dialogue["character"], string> = {
   minister: "translate-y-1",
 };
 
+// The story player's width, shared by the header so the two line up. Sized so
+// the header, scene tabs, comic and buttons fit in the window on desktop.
+const playerWidth =
+  "mx-auto w-full max-w-[min(72rem,max(36rem,calc((100dvh_-_29rem)*16/9_+_2rem)))]";
+
 export default function ChapterDialoguePreview(): JSX.Element {
   const navigate = useNavigate();
   const location = useLocation();
@@ -377,6 +385,12 @@ export default function ChapterDialoguePreview(): JSX.Element {
     setChapterIndex(0);
     setActiveIndex(0);
   };
+  const goToScene = (index: number) => {
+    setChapterIndex(index);
+    setActiveIndex(0);
+  };
+  const formatNumber = (value: number) =>
+    new Intl.NumberFormat(isEnglish ? "en-US" : "bn-BD").format(value);
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
@@ -387,51 +401,79 @@ export default function ChapterDialoguePreview(): JSX.Element {
           className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-amber-200/30 blur-3xl"
         />
         <div className="site-container relative px-4 py-5 sm:px-6 lg:px-8">
-          <Link
-            to={{
-              pathname: isEnglish ? "/en" : "/",
-              hash: "#chapter-overview",
-            }}
-            className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-red-700 transition hover:text-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-          >
-            <ArrowLeft size={15} aria-hidden="true" />
-            {isEnglish ? "All chapters" : "সব অধ্যায়"}
-          </Link>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-3xl">
-              <p className="text-sm font-bold uppercase tracking-[.16em] text-red-600">
-                {isEnglish ? "CHAPTER 1 · STORY" : "অধ্যায় ১ · গল্প"}
-              </p>
-              <h1 className="mt-1 text-[28px] font-black leading-tight text-red-950 sm:text-4xl">
-                {isEnglish
-                  ? "The Weather and Climate Story"
-                  : "আবহাওয়া ও জলবায়ুর গল্প"}
-              </h1>
-              <p className="mt-2 text-base leading-relaxed text-slate-600">
-                {isEnglish
-                  ? "Join King Krishnachandra, Gopal Bhar and the Minister to find out what weather and climate are, and how they differ."
-                  : "রাজা কৃষ্ণচন্দ্র, গোপাল ভাঁড় আর মন্ত্রীর মজার গল্পে জেনে নাও আবহাওয়া আর জলবায়ু কী, আর এদের পার্থক্য কোথায়।"}
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <p className="rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-red-800 shadow-sm ring-1 ring-red-100">
-                {isEnglish
-                  ? `Scene ${scene.sceneEn} / 3`
-                  : `দৃশ্য ${scene.scene} / ৩`}
-              </p>
-              <p className="rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-red-800 shadow-sm ring-1 ring-red-100">
-                {isEnglish
-                  ? `Dialogue ${activeIndex + 1} / ${scene.dialogues.length}`
-                  : `সংলাপ ${activeIndex + 1} / ${scene.dialogues.length}`}
-              </p>
-            </div>
+          <div className={playerWidth}>
+            <Link
+              to={{
+                pathname: isEnglish ? "/en" : "/",
+                hash: "#chapter-overview",
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-red-700 transition hover:text-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+            >
+              <ArrowLeft size={15} aria-hidden="true" />
+              {isEnglish ? "All chapters" : "সব অধ্যায়"}
+            </Link>
+            <p className="mt-2 text-sm font-bold uppercase tracking-[.16em] text-red-600">
+              {isEnglish ? "CHAPTER 1 · STORY" : "অধ্যায় ১ · গল্প"}
+            </p>
+            <h1 className="mt-1 text-[28px] font-black leading-tight text-red-950 sm:text-4xl">
+              {isEnglish
+                ? "The Weather and Climate Story"
+                : "আবহাওয়া ও জলবায়ুর গল্প"}
+            </h1>
+            <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
+              {isEnglish
+                ? "Join King Krishnachandra, Gopal Bhar and the Minister to find out what weather and climate are, and how they differ."
+                : "রাজা কৃষ্ণচন্দ্র, গোপাল ভাঁড় আর মন্ত্রীর মজার গল্পে জেনে নাও আবহাওয়া আর জলবায়ু কী, আর এদের পার্থক্য কোথায়।"}
+            </p>
           </div>
         </div>
       </header>
       <main className="site-container w-full flex-1 px-4 pb-16 pt-5 sm:px-6 lg:px-8">
-
-        {/* Sized so the header, comic and buttons fit in the window on desktop. */}
-        <div className="mx-auto w-full max-w-[min(72rem,max(36rem,calc((100dvh_-_26rem)*16/9_+_2rem)))] overflow-hidden rounded-2xl border border-red-100 bg-white p-2 shadow-[0_14px_40px_rgba(127,29,29,0.10)] sm:rounded-3xl sm:p-4">
+        <div
+          className={`${playerWidth} overflow-hidden rounded-2xl border border-red-100 bg-white p-2 shadow-[0_14px_40px_rgba(127,29,29,0.10)] sm:rounded-3xl sm:p-4`}
+        >
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2 sm:mb-3">
+            <ol
+              aria-label={isEnglish ? "Scenes" : "দৃশ্য"}
+              className="flex flex-wrap gap-1.5"
+            >
+              {chapterScenes.map((item, index) => {
+                const isCurrent = index === chapterIndex;
+                return (
+                  <li key={item.sceneEn}>
+                    <button
+                      type="button"
+                      onClick={() => goToScene(index)}
+                      aria-current={isCurrent ? "step" : undefined}
+                      className={`inline-flex cursor-pointer items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 ${
+                        isCurrent
+                          ? "bg-red-700 text-white shadow-sm"
+                          : index < chapterIndex
+                            ? "bg-red-50 text-red-800 hover:bg-red-100"
+                            : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`grid h-6 w-6 place-items-center rounded-full text-xs ${isCurrent ? "bg-white/20" : "bg-white"}`}
+                      >
+                        {isEnglish ? item.sceneEn : item.scene}
+                      </span>
+                      <span className="sr-only">
+                        {isEnglish ? `Scene ${item.sceneEn}: ` : `দৃশ্য ${item.scene}: `}
+                      </span>
+                      {isEnglish ? item.title.en : item.title.bn}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+            <p className="px-2 text-sm font-semibold text-slate-500">
+              {isEnglish ? "Dialogue" : "সংলাপ"}{" "}
+              {formatNumber(activeIndex + 1)} /{" "}
+              {formatNumber(scene.dialogues.length)}
+            </p>
+          </div>
           <div className="@container relative isolate aspect-video overflow-hidden rounded-xl bg-slate-200 sm:rounded-2xl">
             <img
               src={scene.image}
