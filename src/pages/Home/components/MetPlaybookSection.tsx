@@ -58,7 +58,7 @@ export default function MetPlaybookSection({
                 target="_blank"
                 rel="noopener"
                 draggable={false}
-                className="group flex w-[250px] shrink-0 flex-col overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_5px_20px_rgba(127,29,29,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(127,29,29,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-[275px]"
+                className="group flex w-[250px] shrink-0 flex-col overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_5px_20px_rgba(127,29,29,0.07)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(127,29,29,0.14)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-[275px] lg:w-[calc((100%-2.5rem)/3)] xl:w-[calc((100%-3.75rem)/4)]"
                 style={{
                   animation: "fadeSlideUp .5s ease both",
                   animationDelay: `${index * 55}ms`,
