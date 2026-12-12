@@ -24,35 +24,35 @@ export const chapterDescriptions: Record<number, { bn: string; en: string }> = {
     en: "Learn why forecasts can change and how to prepare when outcomes are uncertain.",
   },
   3: {
-    bn: "বাষ্পীভবন থেকে বৃষ্টিপানির চক্র কীভাবে কাজ করে আবিষ্কার করো।",
-    en: "Discover how water moves through evaporation, clouds, and rain.",
+    bn: "ঘূর্ণিঝড়ের সংকেত বুঝে আগে থেকেই আশ্রয়কেন্দ্রে যাওয়ার প্রস্তুতি নাও।",
+    en: "Understand cyclone warnings and get ready to move to a shelter early.",
   },
   4: {
-    bn: "নদী, পানির প্রবাহ আর তোমার এলাকার সঙ্গে তাদের সম্পর্ক বুঝে নাও।",
-    en: "Explore rivers, water flow, and how they shape your local area.",
+    bn: "বন্যার আগাম সংকেত চেনো আর পানি বাড়লে নিরাপদ থাকতে শেখো।",
+    en: "Spot early flood warnings and learn how to stay safe as the water rises.",
   },
   5: {
-    bn: "বন্যার কারণ, আগাম সংকেত এবং নিরাপদ থাকার উপায় শিখে নাও।",
-    en: "Learn what causes floods, how to spot warnings, and how to stay safe.",
+    bn: "ভূমিকম্পে কোথায় আশ্রয় নিতে হয় আর কী করা যাবে না জানো।",
+    en: "Learn where to take cover in an earthquake and what never to do.",
   },
   6: {
-    bn: "স্কুল দুর্যোগ ব্যবস্থাপনা কমিটি কীভাবে সবাইকে প্রস্তুত রাখে জানো।",
-    en: "See how a school disaster management committee helps everyone prepare.",
+    bn: "ভূমিধসের লক্ষণ চেনো আর বিপদের আগেই সরে যেতে শেখো।",
+    en: "Spot the signs of a landslide on a hillside and move away before it falls.",
   },
   7: {
-    bn: "স্কুলের ঝুঁকি চিহ্নিত করে নিরাপদ করার উপায় খুঁজে বের করো।",
-    en: "Identify hazards at school and find practical ways to make it safer.",
+    bn: "বজ্রপাতে গাছ ও ধাতু থেকে দূরে থাকো, শেখো বজ্রপাত পজিশন।",
+    en: "Keep away from trees and metal, and learn the lightning position.",
   },
   8: {
-    bn: "স্থানীয় অভিজ্ঞতা ও ঐতিহ্যবাহী জ্ঞান থেকে দুর্যোগ মোকাবিলা শিখো।",
-    en: "Learn how local experience and traditional knowledge help communities.",
+    bn: "এলাকার সম্পদ, দক্ষতা আর সবচেয়ে ঝুঁকিতে থাকা মানুষ চেনো।",
+    en: "Map your area's resources and skills, and know who is most at risk.",
   },
   9: {
-    bn: "ঘূর্ণিঝড়ের সংকেত বুঝে আগে থেকেই নিরাপদ হওয়ার প্রস্তুতি নাও।",
-    en: "Understand cyclone warnings and get ready to move to safety.",
+    bn: "বৈশ্বিক উষ্ণায়ন আর জলবায়ু পরিবর্তনের তফাৎ ও প্রতিকার জানো।",
+    en: "How global warming and climate change differ, and how to help.",
   },
   10: {
-    bn: "জরুরি সময়ে দরকারি জিনিস নিয়ে নিজের Go-Bag তৈরি করো।",
-    en: "Build a Go-Bag with the essentials you may need in an emergency.",
+    bn: "দেখার জায়গা, যোগাযোগ আর দায়িত্ব ঠিক করে পরিকল্পনা বানাও।",
+    en: "Plan a meeting spot, a contact, and a job for everyone.",
   },
 };
