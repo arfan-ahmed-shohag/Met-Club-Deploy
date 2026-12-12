@@ -70,7 +70,7 @@ export default function HeaderNavigation({
     "header-navigation-link flex items-center gap-2 px-3 py-2 text-sm font-semibold leading-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600";
   // Top-level desktop items: smaller text, padding and gaps until 2xl so the
   // row (with the MET Playbook menu) fits on one line at 1280px.
-  const desktopLinkClass = `${linkClass} whitespace-nowrap xl:gap-1.5 xl:px-2 xl:text-[13px] 2xl:gap-2 2xl:px-3 2xl:text-sm`;
+  const desktopLinkClass = `${linkClass} whitespace-nowrap xl:gap-1.5 xl:px-1.5 xl:text-[13px] 2xl:gap-2 2xl:px-2 2xl:text-sm`;
   const dropdownLinkClass = `${linkClass} rounded-md duration-200 hover:bg-red-50 focus-visible:bg-red-50`;
   const panelClass = "rounded-xl border border-red-100 bg-white p-2 shadow-xl";
 
@@ -407,7 +407,7 @@ export default function HeaderNavigation({
         aria-label={isEnglish ? "Main navigation" : "প্রধান নেভিগেশন"}
         className="hidden xl:block"
       >
-        <ul className="flex items-center 2xl:gap-1">
+        <ul className="flex items-center">
           <li>
             <Link
               to={getLocalizedPath("/about", locale)}
