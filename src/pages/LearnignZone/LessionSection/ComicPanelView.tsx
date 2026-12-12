@@ -1,12 +1,14 @@
-import { comicPanelUrl, type ComicPanel } from "../../../data/chapterOneComic";
+import { comicPanelUrl, type ComicPanel } from "../../../data/comics";
 
 // One panel of the comic, as printed in the book (speech bubble and lettering
 // included), at the player's full width; its height follows from the picture.
 // The line is the picture's alt text, for screen readers.
 export default function ComicPanelView({
+  chapterId,
   panel,
   isEnglish,
 }: {
+  chapterId: number;
   panel: ComicPanel;
   isEnglish: boolean;
 }) {
@@ -14,7 +16,7 @@ export default function ComicPanelView({
   return (
     <img
       key={panel.file}
-      src={comicPanelUrl(panel.file)}
+      src={comicPanelUrl(chapterId, panel.file)}
       alt={isEnglish ? panel.text.en : panel.text.bn}
       width={width}
       height={height}

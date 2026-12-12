@@ -1,20 +1,15 @@
 ﻿import { useEffect, useState, type JSX } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarRange,
-  CloudSun,
-  RotateCcw,
-  Wind,
-} from "lucide-react";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
+import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import SiteFooter from "../../../components/Shared/SiteFooter";
 import TopNav from "../../../components/Shared/TopBar";
 import {
-  chapterOneScenes,
+  comicChapters,
   comicPanelUrl,
+  getComicChapter,
+  type ComicChapter,
   type ComicSpeaker,
-} from "../../../data/chapterOneComic";
+} from "../../../data/comics";
 import ComicPanelView from "./ComicPanelView";
 
 const speakers: Record<
@@ -42,58 +37,54 @@ const speakers: Record<
   },
 };
 
-// The story's three lessons, shown under the player.
-const takeaways = [
-  {
-    icon: CloudSun,
-    tone: "bg-amber-100 text-amber-700",
-    title: { bn: "আবহাওয়া কী?", en: "What is weather?" },
-    text: {
-      bn: "কোনো নির্দিষ্ট জায়গার অল্প সময়ের (যেমন কয়েক দিনের) রোদ, বৃষ্টি, বাতাস আর তাপমাত্রার অবস্থা।",
-      en: "The sunshine, rain, wind and warmth in a particular place over a short time, such as a few days.",
-    },
-  },
-  {
-    icon: Wind,
-    tone: "bg-sky-100 text-sky-700",
-    title: { bn: "আবহাওয়া বদলায়", en: "Weather keeps changing" },
-    text: {
-      bn: "কয়েক মিনিটেই বদলে যেতে পারে, জায়গাভেদেও আলাদা। বোঝা যায় তাপমাত্রা, বায়ুর চাপ, বাতাসের দিক, আর্দ্রতা আর বৃষ্টিপাত দেখে।",
-      en: "It can change in minutes and differs from place to place. We read it from temperature, air pressure, wind direction, humidity and rainfall.",
-    },
-  },
-  {
-    icon: CalendarRange,
-    tone: "bg-emerald-100 text-emerald-700",
-    title: { bn: "জলবায়ু কী?", en: "What is climate?" },
-    text: {
-      bn: "কোনো এলাকার ৩০–৪০ বছরের আবহাওয়ার গড় অবস্থা, যা সহজে বদলায় না। আবহাওয়া যদি লাইভ স্কোরকার্ড হয়, জলবায়ু হলো ব্যাটিং গড়!",
-      en: "The average weather of an area over 30 to 40 years, which does not change easily. If weather is the live scorecard, climate is the batting average!",
-    },
-  },
-];
-
 // The story player's width, shared by the header so the two line up.
 const playerWidth = "mx-auto w-full max-w-[72rem]";
 
-export default function ChapterDialoguePreview(): JSX.Element {
-  const navigate = useNavigate();
+// /lesson/:chapterId plays that chapter of the comic; the router sends other
+// ids to the chapter list, so this only guards against a stale link.
+export default function ChapterStoryPage(): JSX.Element {
+  const { chapterId } = useParams();
   const location = useLocation();
   const isEnglish = location.pathname.startsWith("/en/");
+  const chapter = getComicChapter(chapterId);
+  if (!chapter)
+    return (
+      <Navigate
+        replace
+        to={{ pathname: isEnglish ? "/en" : "/", hash: "#chapter-overview" }}
+      />
+    );
+  // A new chapter starts from its first line.
+  return <ChapterStory key={chapter.id} chapter={chapter} isEnglish={isEnglish} />;
+}
+
+function ChapterStory({
+  chapter,
+  isEnglish,
+}: {
+  chapter: ComicChapter;
+  isEnglish: boolean;
+}): JSX.Element {
+  const navigate = useNavigate();
+  const scenes = chapter.scenes;
+  const nextChapter =
+    comicChapters[comicChapters.findIndex((item) => item.id === chapter.id) + 1];
   const [chapterIndex, setChapterIndex] = useState(0);
   const [activeIndex, setActiveIndex] = useState(0);
-  const scene = chapterOneScenes[chapterIndex];
+  const scene = scenes[chapterIndex];
   const panel = scene.panels[activeIndex];
 
   const moveNext = () => {
     if (activeIndex < scene.panels.length - 1) {
       setActiveIndex((index) => index + 1);
-    } else if (chapterIndex < chapterOneScenes.length - 1) {
+    } else if (chapterIndex < scenes.length - 1) {
       setChapterIndex((index) => index + 1);
       setActiveIndex(0);
+    } else if (nextChapter) {
+      navigate(`${isEnglish ? "/en" : ""}/lesson/${nextChapter.id}`);
     } else {
       navigate({
-        pathname: location.pathname.startsWith("/en/") ? "/en" : "/",
+        pathname: isEnglish ? "/en" : "/",
         hash: "#chapter-overview",
       });
     }
@@ -103,7 +94,7 @@ export default function ChapterDialoguePreview(): JSX.Element {
       setActiveIndex((index) => index - 1);
     } else if (chapterIndex > 0) {
       setChapterIndex((index) => index - 1);
-      setActiveIndex(chapterOneScenes[chapterIndex - 1].panels.length - 1);
+      setActiveIndex(scenes[chapterIndex - 1].panels.length - 1);
     }
   };
   const restart = () => {
@@ -117,17 +108,23 @@ export default function ChapterDialoguePreview(): JSX.Element {
   const formatNumber = (value: number) =>
     new Intl.NumberFormat(isEnglish ? "en-US" : "bn-BD").format(value);
   const isLastLine =
-    chapterIndex === chapterOneScenes.length - 1 &&
+    chapterIndex === scenes.length - 1 &&
     activeIndex === scene.panels.length - 1;
+  const chapterNumber = formatNumber(chapter.id);
+
+  // Opening a chapter (also the next one, from the end of this) starts at the top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   // Load the panels on either side so the next click shows its picture at once.
   useEffect(() => {
-    const panels = chapterOneScenes.flatMap((item) => item.panels);
+    const panels = scenes.flatMap((item) => item.panels);
     const at = panels.indexOf(panel);
     for (const near of [panels[at + 1], panels[at + 2], panels[at - 1]]) {
-      if (near) new Image().src = comicPanelUrl(near.file);
+      if (near) new Image().src = comicPanelUrl(chapter.id, near.file);
     }
-  }, [panel]);
+  }, [chapter.id, scenes, panel]);
 
   // Left/right arrow keys step through the lines (not past the last one, which
   // only the button leaves), except while typing or with a modifier key held.
@@ -152,7 +149,13 @@ export default function ChapterDialoguePreview(): JSX.Element {
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
-      <TopNav title={isEnglish ? "Chapter 1: Story" : "অধ্যায় ১: গল্প"} />
+      <TopNav
+        title={
+          isEnglish
+            ? `Chapter ${chapterNumber}: Story`
+            : `অধ্যায় ${chapterNumber}: গল্প`
+        }
+      />
       <header className="relative overflow-hidden border-b border-red-100 bg-linear-to-br from-red-50 via-orange-50/60 to-amber-50/40">
         <div
           aria-hidden="true"
@@ -162,16 +165,14 @@ export default function ChapterDialoguePreview(): JSX.Element {
           <div className={playerWidth}>
             <p className="text-sm font-bold uppercase tracking-[.16em] text-red-600">
               {isEnglish
-                ? "CHAPTER 1 · GOPAL BHAR, KING OF WISDOM"
-                : "অধ্যায় ১ · জ্ঞানের রাজা গোপাল ভাঁড়"}
+                ? `CHAPTER ${chapterNumber} · GOPAL BHAR, KING OF WISDOM`
+                : `অধ্যায় ${chapterNumber} · জ্ঞানের রাজা গোপাল ভাঁড়`}
             </p>
             <h1 className="mt-1 text-[28px] font-black leading-tight text-red-950 sm:text-4xl">
-              {isEnglish ? "The King's Mood Swings" : "রাজার মুড সুইং"}
+              {isEnglish ? chapter.title.en : chapter.title.bn}
             </h1>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
-              {isEnglish
-                ? "Join King Krishnachandra, Gopal Bhar and the Minister to find out what weather and climate are, and how they differ."
-                : "রাজা কৃষ্ণচন্দ্র, গোপাল ভাঁড় আর মন্ত্রীর মজার গল্পে জেনে নাও আবহাওয়া আর জলবায়ু কী, আর এদের পার্থক্য কোথায়।"}
+              {isEnglish ? chapter.summary.en : chapter.summary.bn}
             </p>
           </div>
         </div>
@@ -185,7 +186,7 @@ export default function ChapterDialoguePreview(): JSX.Element {
               aria-label={isEnglish ? "Scenes" : "দৃশ্য"}
               className="flex flex-wrap gap-1.5"
             >
-              {chapterOneScenes.map((item, index) => {
+              {scenes.map((item, index) => {
                 const isCurrent = index === chapterIndex;
                 return (
                   <li key={item.title.en}>
@@ -227,7 +228,11 @@ export default function ChapterDialoguePreview(): JSX.Element {
               </span>
             </p>
           </div>
-          <ComicPanelView panel={panel} isEnglish={isEnglish} />
+          <ComicPanelView
+            chapterId={chapter.id}
+            panel={panel}
+            isEnglish={isEnglish}
+          />
 
           <div
             className="mt-4 flex items-center gap-1.5"
@@ -289,19 +294,22 @@ export default function ChapterDialoguePreview(): JSX.Element {
                 onClick={moveNext}
                 className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-red-700 px-3 py-2.5 font-bold text-white shadow-md transition hover:bg-red-800 sm:flex-none sm:px-5"
               >
-                {chapterIndex === chapterOneScenes.length - 1 &&
-                activeIndex === scene.panels.length - 1
+                {isLastLine && nextChapter
                   ? isEnglish
-                    ? "Go to chapters"
-                    : "সূচিপত্রে যান"
-                  : (
-                    <>
-                      <span className="sm:hidden">{isEnglish ? "Next" : "পরের"}</span>
-                      <span className="max-sm:hidden">
-                        {isEnglish ? "Next dialogue" : "পরের সংলাপ"}
-                      </span>
-                    </>
-                  )}
+                    ? "Next chapter"
+                    : "পরের অধ্যায়"
+                  : isLastLine
+                    ? isEnglish
+                      ? "Go to chapters"
+                      : "সূচিপত্রে যান"
+                    : (
+                      <>
+                        <span className="sm:hidden">{isEnglish ? "Next" : "পরের"}</span>
+                        <span className="max-sm:hidden">
+                          {isEnglish ? "Next dialogue" : "পরের সংলাপ"}
+                        </span>
+                      </>
+                    )}
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
             </div>
@@ -318,7 +326,7 @@ export default function ChapterDialoguePreview(): JSX.Element {
             {isEnglish ? "What you learn in this story" : "এই গল্পে যা শিখবে"}
           </h2>
           <ul className="mt-4 grid gap-4 md:grid-cols-3">
-            {takeaways.map(({ icon: Icon, tone, title, text }) => (
+            {chapter.takeaways.map(({ icon: Icon, tone, title, text }) => (
               <li
                 key={title.en}
                 className="rounded-2xl border border-red-100 bg-white p-5 shadow-[0_5px_20px_rgba(127,29,29,0.06)]"
