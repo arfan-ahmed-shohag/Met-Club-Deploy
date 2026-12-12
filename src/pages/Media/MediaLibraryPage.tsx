@@ -11,7 +11,13 @@ import SiteFooter from "../../components/Shared/SiteFooter";
 const VIDEO_PAGE_SIZE = 12;
 const PHOTO_PAGE_SIZE = 9;
 
-type GalleryPhoto = { id: string; imageUrl: string; alt: string };
+type GalleryPhoto = {
+  id: string;
+  imageUrl: string;
+  /** Small WebP copy for the grid; null for photos without one yet. */
+  thumbnailUrl?: string | null;
+  alt: string;
+};
 type HomeVideo = {
   id: string;
   name: string;
@@ -403,7 +409,7 @@ function PhotoLibrary({ isEnglish }: { isEnglish: boolean }) {
               className="group relative cursor-zoom-in overflow-hidden rounded-2xl border border-red-100 bg-white text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
               <img
-                src={resolveMediaUrl(photo.imageUrl)}
+                src={resolveMediaUrl(photo.thumbnailUrl ?? photo.imageUrl)}
                 alt={
                   photo.alt || (isEnglish ? "MET Club photo" : "মেট ক্লাবের ছবি")
                 }

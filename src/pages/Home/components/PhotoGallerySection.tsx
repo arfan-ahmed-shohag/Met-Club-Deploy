@@ -10,6 +10,8 @@ const PAGE_SIZE = 9;
 type GalleryImage = {
   id: string;
   imageUrl: string;
+  /** Small WebP copy for the marquee; null for photos without one yet. */
+  thumbnailUrl?: string | null;
   alt: string;
 };
 
@@ -82,7 +84,7 @@ export default function PhotoGallerySection({
             const imageContent = (
               <>
                 <img
-                  src={resolveMediaUrl(image.imageUrl)}
+                  src={resolveMediaUrl(image.thumbnailUrl ?? image.imageUrl)}
                   alt=""
                   loading="lazy"
                   decoding="async"
