@@ -68,7 +68,7 @@ const takeaways = [
     title: { bn: "জলবায়ু কী?", en: "What is climate?" },
     text: {
       bn: "কোনো এলাকার ৩০–৪০ বছরের আবহাওয়ার গড় অবস্থা, যা সহজে বদলায় না। আবহাওয়া যদি লাইভ স্কোরকার্ড হয়, জলবায়ু হলো ব্যাটিং গড়!",
-      en: "The average weather of an area over 30 years or more, which changes slowly. If weather is the live scorecard, climate is the batting average!",
+      en: "The average weather of an area over 30 to 40 years, which does not change easily. If weather is the live scorecard, climate is the batting average!",
     },
   },
 ];
