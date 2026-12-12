@@ -487,7 +487,9 @@ export default function ChapterDialoguePreview(): JSX.Element {
                       <span className="sr-only">
                         {isEnglish ? `Scene ${item.sceneEn}: ` : `দৃশ্য ${item.scene}: `}
                       </span>
-                      {isEnglish ? item.title.en : item.title.bn}
+                      <span className={isCurrent ? undefined : "max-sm:sr-only"}>
+                        {isEnglish ? item.title.en : item.title.bn}
+                      </span>
                     </button>
                   </li>
                 );
@@ -572,7 +574,7 @@ export default function ChapterDialoguePreview(): JSX.Element {
                 {isEnglish ? "is speaking" : "বলছে"}
               </span>
             </p>
-            <div className="flex gap-2">
+            <div className="flex w-full gap-2 sm:w-auto">
               <button
                 type="button"
                 onClick={restart}
@@ -586,24 +588,32 @@ export default function ChapterDialoguePreview(): JSX.Element {
                 type="button"
                 onClick={movePrevious}
                 disabled={chapterIndex === 0 && activeIndex === 0}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-red-200 px-4 py-2.5 font-bold text-red-800 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-red-200 px-3 py-2.5 font-bold text-red-800 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40 sm:flex-none sm:px-4"
               >
                 <ArrowLeft size={17} aria-hidden="true" />
-                {isEnglish ? "Previous dialogue" : "আগের সংলাপ"}
+                <span className="sm:hidden">{isEnglish ? "Previous" : "আগের"}</span>
+                <span className="max-sm:hidden">
+                  {isEnglish ? "Previous dialogue" : "আগের সংলাপ"}
+                </span>
               </button>
               <button
                 type="button"
                 onClick={moveNext}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-red-700 px-5 py-2.5 font-bold text-white shadow-md transition hover:bg-red-800"
+                className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-red-700 px-3 py-2.5 font-bold text-white shadow-md transition hover:bg-red-800 sm:flex-none sm:px-5"
               >
                 {chapterIndex === chapterScenes.length - 1 &&
                 activeIndex === scene.dialogues.length - 1
                   ? isEnglish
                     ? "Go to chapters"
                     : "সূচিপত্রে যান"
-                  : isEnglish
-                    ? "Next dialogue"
-                    : "পরের সংলাপ"}
+                  : (
+                    <>
+                      <span className="sm:hidden">{isEnglish ? "Next" : "পরের"}</span>
+                      <span className="max-sm:hidden">
+                        {isEnglish ? "Next dialogue" : "পরের সংলাপ"}
+                      </span>
+                    </>
+                  )}
                 <ArrowRight size={17} aria-hidden="true" />
               </button>
             </div>
