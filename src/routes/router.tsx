@@ -85,6 +85,21 @@ const EnglishLocationDetails = lazy(
   () => import("../pages/EnglishVersion/Location/EnglishLocationDetails"),
 );
 
+// A chapter with a comic story plays at /lesson/:id; any other id (or none)
+// goes to the chapter list. The comic data loads with the story page's chunk.
+async function lessonLoader(requestUrl: string, chapterId?: string) {
+  const { getComicChapter } = await import("../data/comics");
+  if (!getComicChapter(chapterId))
+    return redirect(
+      getStoredLocale() === "en" ? "/en#chapter-overview" : "/#chapter-overview",
+    );
+  return redirectToStoredLocale(
+    requestUrl,
+    `/lesson/${chapterId}`,
+    `/en/lesson/${chapterId}`,
+  );
+}
+
 function redirectToStoredLocale(
   requestUrl: string,
   bnPath: string,
@@ -356,42 +371,22 @@ const routes: RouteObject[] = [
       redirectToStoredLocale(request.url, "/registration", "/en/registration"),
   },
   {
-    path: "/lesson/1",
-    element: (
-      <SuspenseWrapper>
-        <Section />
-      </SuspenseWrapper>
-    ),
-    loader: ({ request }) =>
-      redirectToStoredLocale(request.url, "/lesson/1", "/en/lesson/1"),
-  },
-  {
-    path: "/en/lesson/1",
-    element: (
-      <SuspenseWrapper>
-        <Section />
-      </SuspenseWrapper>
-    ),
-    loader: ({ request }) =>
-      redirectToStoredLocale(request.url, "/lesson/1", "/en/lesson/1"),
-  },
-  {
     path: "/lesson/:chapterId?",
-    loader: () =>
-      redirect(
-        getStoredLocale() === "en"
-          ? "/en#chapter-overview"
-          : "/#chapter-overview",
-      ),
+    element: (
+      <SuspenseWrapper>
+        <Section />
+      </SuspenseWrapper>
+    ),
+    loader: ({ request, params }) => lessonLoader(request.url, params.chapterId),
   },
   {
     path: "/en/lesson/:chapterId?",
-    loader: () =>
-      redirect(
-        getStoredLocale() === "en"
-          ? "/en#chapter-overview"
-          : "/#chapter-overview",
-      ),
+    element: (
+      <SuspenseWrapper>
+        <Section />
+      </SuspenseWrapper>
+    ),
+    loader: ({ request, params }) => lessonLoader(request.url, params.chapterId),
   },
   {
     path: "/about",
