@@ -2,8 +2,8 @@ import { ArrowUpRight, CheckCircle2, MapPin, Users } from "lucide-react";
 import type { JSX } from "react";
 import { CITIZEN_SCIENCE_URL } from "./homeExtraData";
 
-// One empty text field of the illustrated survey card; `short` for number
-// answers, like the survey's narrower inputs.
+// One empty text field of the illustrated survey card; `short` for a
+// narrower input, like the survey's age field.
 function SurveyField({ label, short = false }: { label: string; short?: boolean }) {
   return (
     <div>
@@ -120,20 +120,6 @@ export default function CitizenScienceSection({
                       ))}
                     </div>
                   </div>
-                  <SurveyField
-                    label={t(
-                      "পরিবারের সদস্য সংখ্যা কত?",
-                      "How many people are in your family?",
-                    )}
-                    short
-                  />
-                  <SurveyField
-                    label={t(
-                      "পরিবারের শিশু সদস্য সংখ্যা কত?",
-                      "How many children are in your family?",
-                    )}
-                    short
-                  />
                 </div>
                 <div className="mt-6 flex h-10 items-center justify-center gap-2 rounded-lg bg-red-700 text-sm font-bold text-white">
                   <CheckCircle2 size={16} />
