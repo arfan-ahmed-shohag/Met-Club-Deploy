@@ -16,12 +16,12 @@ export type Chapter = {
 
 export const chapterDescriptions: Record<number, { bn: string; en: string }> = {
   1: {
-    bn: "আবহাওয়া ও জলবায়ুর পার্থক্য এবং আমাদের চারপাশের পরিবর্তন চিনে নাও।",
+    bn: "আবহাওয়া আর জলবায়ুর পার্থক্য সহজ গল্পে চিনে নাও।",
     en: "Understand weather, climate, and the changes we see around us.",
   },
   2: {
-    bn: "পূর্বাভাস কেন বদলাতে পারে এবং অনিশ্চয়তার মাঝেও কীভাবে প্রস্তুত থাকতে হয় জানো।",
-    en: "Learn why forecasts can change and how to prepare when outcomes are uncertain.",
+    bn: "পূর্বাভাস কেন বদলায় আর অনিশ্চয়তায় কীভাবে প্রস্তুত থাকবে জানো।",
+    en: "Why forecasts change, and how to be ready when weather is uncertain.",
   },
   3: {
     bn: "ঘূর্ণিঝড়ের সংকেত বুঝে আগে থেকেই আশ্রয়কেন্দ্রে যাওয়ার প্রস্তুতি নাও।",
