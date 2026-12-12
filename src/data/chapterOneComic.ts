@@ -3,8 +3,7 @@
 // artwork, whose speech bubbles are empty so the page writes the line itself.
 //
 // Per panel: size is the image's pixel size; bubble is the speech bubble's
-// body as [left, top, width, height] in percent of the panel; tailX is where
-// the bubble's tail points (the speaker), in percent of the width; cut is the
+// body as [left, top, width, height] in percent of the panel; cut is the
 // percent of the height above which the bubble ends, for the phone layout that
 // shows the line above the picture instead of inside it.
 
@@ -14,7 +13,6 @@ export type ComicPanel = {
   file: string;
   size: [number, number];
   bubble: [number, number, number, number];
-  tailX: number;
   cut: number;
   speaker: ComicSpeaker;
   text: { bn: string; en: string };
@@ -35,7 +33,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-01.webp",
         size: [503, 375],
         bubble: [2.4, 2.7, 94.8, 33.1],
-        tailX: 43.5,
         cut: 37.7,
         speaker: "king",
         text: {
@@ -47,7 +44,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-02.webp",
         size: [500, 375],
         bubble: [2.6, 2.7, 95, 33.3],
-        tailX: 28.2,
         cut: 38,
         speaker: "gopal",
         text: {
@@ -59,7 +55,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-03.webp",
         size: [503, 350],
         bubble: [4, 2.3, 93.2, 32],
-        tailX: 67.1,
         cut: 36.3,
         speaker: "minister",
         text: {
@@ -71,7 +66,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-04.webp",
         size: [500, 350],
         bubble: [2.4, 2.3, 94.6, 33.1],
-        tailX: 35.2,
         cut: 37.4,
         speaker: "gopal",
         text: {
@@ -83,7 +77,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-05.webp",
         size: [1016, 247],
         bubble: [4.7, 2.8, 90.4, 36.8],
-        tailX: 68.5,
         cut: 41.7,
         speaker: "minister",
         text: {
@@ -95,7 +88,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-06.webp",
         size: [1017, 283],
         bubble: [3.6, 2.5, 92.6, 36.7],
-        tailX: 20.6,
         cut: 41.2,
         speaker: "gopal",
         text: {
@@ -107,7 +99,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-07.webp",
         size: [501, 427],
         bubble: [2.4, 2.3, 94.6, 29.3],
-        tailX: 63.9,
         cut: 33.6,
         speaker: "king",
         text: {
@@ -119,7 +110,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-08.webp",
         size: [501, 427],
         bubble: [2.6, 2.6, 94.8, 29],
-        tailX: 28.1,
         cut: 33.6,
         speaker: "gopal",
         text: {
@@ -131,7 +121,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-09.webp",
         size: [501, 372],
         bubble: [3.8, 2.7, 92.8, 32.3],
-        tailX: 67.7,
         cut: 36.9,
         speaker: "king",
         text: {
@@ -143,7 +132,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-10.webp",
         size: [501, 372],
         bubble: [2.6, 2.7, 94.2, 32.3],
-        tailX: 67.5,
         cut: 36.9,
         speaker: "minister",
         text: {
@@ -160,7 +148,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-11.webp",
         size: [1015, 318],
         bubble: [4.1, 1.9, 91.2, 28],
-        tailX: 32,
         cut: 31.9,
         speaker: "king",
         text: {
@@ -172,7 +159,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-12.webp",
         size: [1015, 318],
         bubble: [2.4, 2.8, 94.8, 23.6],
-        tailX: 17.2,
         cut: 28.4,
         speaker: "gopal",
         text: {
@@ -184,7 +170,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-13.webp",
         size: [505, 430],
         bubble: [3, 3.7, 93.5, 30.5],
-        tailX: 63.8,
         cut: 36.2,
         speaker: "king",
         text: {
@@ -196,7 +181,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-14.webp",
         size: [502, 430],
         bubble: [2.8, 3.7, 94.2, 30.7],
-        tailX: 69.9,
         cut: 36.4,
         speaker: "minister",
         text: {
@@ -208,7 +192,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-15.webp",
         size: [503, 382],
         bubble: [3.4, 2.9, 93, 27.2],
-        tailX: 25.2,
         cut: 32.1,
         speaker: "gopal",
         text: {
@@ -220,7 +203,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-16.webp",
         size: [501, 382],
         bubble: [2.8, 2.9, 94, 27.5],
-        tailX: 54.7,
         cut: 32.4,
         speaker: "king",
         text: {
@@ -232,7 +214,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-17.webp",
         size: [1016, 300],
         bubble: [4.2, 3.7, 91.3, 29.3],
-        tailX: 16.3,
         cut: 35,
         speaker: "gopal",
         text: {
@@ -244,7 +225,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-18.webp",
         size: [502, 319],
         bubble: [4.4, 3.1, 91.4, 29.2],
-        tailX: 69.9,
         cut: 34.3,
         speaker: "minister",
         text: {
@@ -256,7 +236,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-19.webp",
         size: [501, 319],
         bubble: [2.6, 3.1, 93, 29.2],
-        tailX: 22.4,
         cut: 34.3,
         speaker: "gopal",
         text: {
@@ -273,7 +252,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-20.webp",
         size: [1015, 517],
         bubble: [1.2, 31.9, 97.4, 21.3],
-        tailX: 48.6,
         cut: 55.2,
         speaker: "king",
         text: {
@@ -285,7 +263,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-21.webp",
         size: [500, 326],
         bubble: [2, 3.1, 95.8, 28.5],
-        tailX: 34.6,
         cut: 33.6,
         speaker: "gopal",
         text: {
@@ -297,7 +274,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-22.webp",
         size: [501, 326],
         bubble: [2, 3.1, 95.6, 28.8],
-        tailX: 72.3,
         cut: 33.9,
         speaker: "minister",
         text: {
@@ -309,7 +285,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-23.webp",
         size: [1015, 278],
         bubble: [1.5, 2.9, 96.9, 30.9],
-        tailX: 22.7,
         cut: 35.8,
         speaker: "gopal",
         text: {
@@ -321,7 +296,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-24.webp",
         size: [1015, 318],
         bubble: [1.4, 3.1, 97.1, 29.6],
-        tailX: 51.8,
         cut: 34.7,
         speaker: "king",
         text: {
@@ -333,7 +307,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-25.webp",
         size: [1015, 544],
         bubble: [1.4, 33.8, 97, 19.1],
-        tailX: 12.7,
         cut: 54.9,
         speaker: "gopal",
         text: {
@@ -345,7 +318,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-26.webp",
         size: [498, 330],
         bubble: [2.2, 3, 95.6, 29.1],
-        tailX: 68.7,
         cut: 34.1,
         speaker: "king",
         text: {
@@ -357,7 +329,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-27.webp",
         size: [504, 330],
         bubble: [2, 3, 95.4, 29.1],
-        tailX: 21.4,
         cut: 34.1,
         speaker: "gopal",
         text: {
@@ -369,7 +340,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-28.webp",
         size: [1015, 285],
         bubble: [1.4, 3.5, 96.9, 28.1],
-        tailX: 41.5,
         cut: 33.6,
         speaker: "king",
         text: {
@@ -381,7 +351,6 @@ export const chapterOneScenes: ComicScene[] = [
         file: "panel-29.webp",
         size: [1015, 275],
         bubble: [1.3, 4, 97.1, 29.8],
-        tailX: 21.4,
         cut: 35.8,
         speaker: "gopal",
         text: {
