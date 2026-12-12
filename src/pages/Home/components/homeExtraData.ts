@@ -49,3 +49,42 @@ export const homeGames: HomeGame[] = [
 // Public KoboToolbox form for the Citizen Science survey (also linked in the
 // navbar and footer).
 export const CITIZEN_SCIENCE_URL = "https://ee.kobotoolbox.org/x/HtTB5kOn";
+
+// Official forecast websites shown in the Home "forecasts" section
+// (ForecastLinksSection), right after About MET Club.
+export type ForecastLink = {
+  url: string;
+  kind: "weather" | "flood";
+  title: { bn: string; en: string };
+  source: { bn: string; en: string };
+  description: { bn: string; en: string };
+};
+
+export const forecastLinks: ForecastLink[] = [
+  {
+    url: "https://server8.bmd.gov.bd/",
+    kind: "weather",
+    title: { bn: "আবহাওয়ার পূর্বাভাস", en: "Weather Forecast" },
+    source: {
+      bn: "বাংলাদেশ আবহাওয়া অধিদপ্তর (BMD)",
+      en: "Bangladesh Meteorological Department (BMD)",
+    },
+    description: {
+      bn: "আজকের ও আগামী দিনের আবহাওয়ার পূর্বাভাস এবং ঘূর্ণিঝড় ও ভারী বৃষ্টির সতর্কবার্তা দেখো।",
+      en: "See today's and upcoming weather forecasts, plus warnings for cyclones and heavy rain.",
+    },
+  },
+  {
+    url: "https://ffwc.gov.bd/app/home",
+    kind: "flood",
+    title: { bn: "বন্যার পূর্বাভাস", en: "Flood Forecasting" },
+    source: {
+      bn: "বন্যা পূর্বাভাস ও সতর্কীকরণ কেন্দ্র (FFWC)",
+      en: "Flood Forecasting & Warning Centre (FFWC)",
+    },
+    description: {
+      bn: "নদীর পানির উচ্চতা, বন্যার পূর্বাভাস ও সতর্কবার্তা জেনে আগেভাগে প্রস্তুত থাকো।",
+      en: "Check river water levels, flood forecasts and warnings so you can get ready in time.",
+    },
+  },
+];
