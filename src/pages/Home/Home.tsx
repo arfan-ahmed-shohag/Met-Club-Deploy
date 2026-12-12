@@ -6,6 +6,7 @@ import AboutSection from "./components/AboutSection";
 import AnticipatoryActionBriefSection from "./components/AnticipatoryActionBriefSection";
 import ChapterOverviewSection from "./components/ChapterOverviewSection";
 import CitizenScienceSection from "./components/CitizenScienceSection";
+import ForecastLinksSection from "./components/ForecastLinksSection";
 import GamesSection from "./components/GamesSection";
 import LatestNewsSection from "./components/LatestNewsSection";
 import MetPlaybookSection from "./components/MetPlaybookSection";
@@ -39,6 +40,7 @@ export default function HomePage(): JSX.Element {
       <TopNav title={isEnglish ? "Home" : "হোম"} />
       <HeroSection isEnglish={isEnglish} />
       <AboutSection isEnglish={isEnglish} />
+      <ForecastLinksSection isEnglish={isEnglish} />
       <AnticipatoryActionBriefSection isEnglish={isEnglish} />
       <ChapterOverviewSection isEnglish={isEnglish} />
       <GamesSection isEnglish={isEnglish} />
