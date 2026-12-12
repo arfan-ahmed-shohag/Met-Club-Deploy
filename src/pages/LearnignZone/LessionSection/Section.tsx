@@ -160,17 +160,7 @@ export default function ChapterDialoguePreview(): JSX.Element {
         />
         <div className="site-container relative px-4 py-5 sm:px-6 lg:px-8">
           <div className={playerWidth}>
-            <Link
-              to={{
-                pathname: isEnglish ? "/en" : "/",
-                hash: "#chapter-overview",
-              }}
-              className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-red-700 transition hover:text-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
-            >
-              <ArrowLeft size={15} aria-hidden="true" />
-              {isEnglish ? "All chapters" : "সব অধ্যায়"}
-            </Link>
-            <p className="mt-2 text-sm font-bold uppercase tracking-[.16em] text-red-600">
+            <p className="text-sm font-bold uppercase tracking-[.16em] text-red-600">
               {isEnglish
                 ? "CHAPTER 1 · GOPAL BHAR, KING OF WISDOM"
                 : "অধ্যায় ১ · জ্ঞানের রাজা গোপাল ভাঁড়"}
