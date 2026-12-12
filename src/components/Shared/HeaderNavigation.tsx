@@ -4,6 +4,7 @@ import { ChevronDown, Menu, X } from "lucide-react";
 import { Link } from "react-router";
 import { getLocalizedPath, setStoredLocale } from "../../utils/language";
 import type { AppLocale } from "../../utils/language";
+import { metPlaybook, playbookPdfUrl } from "../../data/metPlaybook";
 import {
   getHeaderChapterLinks,
   getHeaderNavigationState,
@@ -13,7 +14,7 @@ import type {
   HeaderChapterLink,
 } from "../../utils/headerNavigation";
 
-type DropdownName = "chapters" | "resources";
+type DropdownName = "chapters" | "resources" | "playbook";
 type ChapterState =
   | { locale: AppLocale; status: "ready"; chapters: HeaderChapterLink[] }
   | { locale: AppLocale; status: "error" };
@@ -67,8 +68,9 @@ export default function HeaderNavigation({
   const currentPage = getHeaderNavigationState(pathname);
   const linkClass =
     "header-navigation-link flex items-center gap-2 px-3 py-2 text-sm font-semibold leading-6 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600";
-  // Top-level desktop items: tighter padding until 2xl so the row fits at 1280px.
-  const desktopLinkClass = `${linkClass} whitespace-nowrap xl:px-2 2xl:px-3`;
+  // Top-level desktop items: smaller text, padding and gaps until 2xl so the
+  // row (with the MET Playbook menu) fits on one line at 1280px.
+  const desktopLinkClass = `${linkClass} whitespace-nowrap xl:gap-1.5 xl:px-2 xl:text-[13px] 2xl:gap-2 2xl:px-3 2xl:text-sm`;
   const dropdownLinkClass = `${linkClass} rounded-md duration-200 hover:bg-red-50 focus-visible:bg-red-50`;
   const panelClass = "rounded-xl border border-red-100 bg-white p-2 shadow-xl";
 
@@ -255,12 +257,65 @@ export default function HeaderNavigation({
     </ul>
   );
 
+  // The guides are Bangla PDFs; they open in a new tab.
+  const renderPlaybookLinks = () => (
+    <ul className="space-y-1">
+      {metPlaybook.map((guide) => (
+        <li key={guide.number}>
+          <a
+            href={playbookPdfUrl(guide)}
+            target="_blank"
+            rel="noopener"
+            onClick={closeNavigation}
+            className={`${dropdownLinkClass} items-start`}
+          >
+            <span
+              aria-hidden="true"
+              className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-md text-[11px] font-black leading-none text-white"
+              style={{ backgroundColor: guide.color }}
+            >
+              {new Intl.NumberFormat(isEnglish ? "en-US" : "bn-BD").format(
+                guide.number,
+              )}
+            </span>
+            <span>
+              {isEnglish ? guide.title.en : guide.title.bn}
+              <span className="sr-only">
+                {isEnglish
+                  ? " (game guide, Bangla PDF, opens in a new tab)"
+                  : " (খেলার নির্দেশিকা, PDF, নতুন ট্যাবে খুলবে)"}
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+      <li className="mt-1 border-t border-red-100 pt-1">
+        <Link
+          to={`${getLocalizedPath("/", locale)}#met-playbook`}
+          onClick={closeNavigation}
+          className={`${dropdownLinkClass} text-red-700`}
+        >
+          {isEnglish ? "See all guides" : "সবগুলো একসাথে দেখো"}
+          <span aria-hidden="true">→</span>
+        </Link>
+      </li>
+    </ul>
+  );
+
+  const renderMenuLinks = (name: DropdownName) =>
+    name === "chapters"
+      ? renderChapterLinks()
+      : name === "playbook"
+        ? renderPlaybookLinks()
+        : renderResourceLinks();
+
   const menus = [
     {
       name: "chapters" as const,
       label: isEnglish ? "Learn with Fun" : "আনন্দের সাথে শিখুন",
     },
     { name: "resources" as const, label: isEnglish ? "Resources" : "উপকরণ" },
+    { name: "playbook" as const, label: isEnglish ? "MET Playbook" : "মেট প্লেবুক" },
   ];
 
   const desktopDropdown = ({ name, label }: (typeof menus)[number]) => (
@@ -295,12 +350,12 @@ export default function HeaderNavigation({
       {activeMenu === name && (
         <div
           id={`${id}-desktop-${name}`}
-          className={`absolute top-full z-50 pt-3 ${name === "chapters" ? "left-0 w-80" : "right-0 w-56"}`}
+          className={`absolute top-full z-50 pt-3 ${name === "resources" ? "right-0 w-56" : "left-0 w-80"}`}
         >
           <div
             className={`${panelClass} max-h-[calc(100dvh-7rem)] overflow-y-auto`}
           >
-            {name === "chapters" ? renderChapterLinks() : renderResourceLinks()}
+            {renderMenuLinks(name)}
           </div>
         </div>
       )}
@@ -330,7 +385,7 @@ export default function HeaderNavigation({
           id={`${id}-mobile-${name}`}
           className="ml-3 border-l border-red-100 pl-2"
         >
-          {name === "chapters" ? renderChapterLinks() : renderResourceLinks()}
+          {renderMenuLinks(name)}
         </div>
       )}
     </li>
@@ -352,7 +407,7 @@ export default function HeaderNavigation({
         aria-label={isEnglish ? "Main navigation" : "প্রধান নেভিগেশন"}
         className="hidden xl:block"
       >
-        <ul className="flex items-center gap-1">
+        <ul className="flex items-center 2xl:gap-1">
           <li>
             <Link
               to={getLocalizedPath("/about", locale)}
@@ -397,6 +452,7 @@ export default function HeaderNavigation({
               {isEnglish ? "Games" : "গেমস"}
             </a>
           </li>
+          {desktopDropdown(menus[2])}
           {desktopDropdown(menus[1])}
           <li>
             <a
@@ -491,6 +547,7 @@ export default function HeaderNavigation({
                 {isEnglish ? "Games" : "গেমস"}
               </a>
             </li>
+            {mobileDropdown(menus[2])}
             {mobileDropdown(menus[1])}
             <li>
               <a
