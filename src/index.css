@@ -204,7 +204,8 @@ button:disabled {
   animation-duration: 58s;
 }
 
-.gallery-marquee-track:hover {
+.gallery-marquee-track:hover,
+.gallery-marquee.is-offscreen .gallery-marquee-track {
   animation-play-state: paused;
 }
 

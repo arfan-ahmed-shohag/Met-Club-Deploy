@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
+import { useInView } from "../../../hooks/useInView";
 
 // Horizontal card slider shared by the Home chapter and MET Playbook sections:
 // previous/next buttons, mouse drag, touch scrolling (scroll-snap via the
@@ -23,6 +24,12 @@ export default function CardSlider({
     moved: false,
   });
   const pauseAutoSlideRef = useRef(false);
+  // No auto-advance while the slider is off screen (saves work while scrolling).
+  const inView = useInView(sliderRef);
+  const inViewRef = useRef(inView);
+  useEffect(() => {
+    inViewRef.current = inView;
+  }, [inView]);
 
   const stepWidth = (slider: HTMLDivElement) => {
     const firstCard = slider.firstElementChild as HTMLElement | null;
@@ -36,7 +43,13 @@ export default function CardSlider({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const intervalId = window.setInterval(() => {
       const slider = sliderRef.current;
-      if (!slider || pauseAutoSlideRef.current || document.hidden) return;
+      if (
+        !slider ||
+        pauseAutoSlideRef.current ||
+        !inViewRef.current ||
+        document.hidden
+      )
+        return;
       const step = stepWidth(slider);
       if (!step) return;
 
