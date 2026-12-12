@@ -8,6 +8,7 @@ import ChapterOverviewSection from "./components/ChapterOverviewSection";
 import CitizenScienceSection from "./components/CitizenScienceSection";
 import GamesSection from "./components/GamesSection";
 import LatestNewsSection from "./components/LatestNewsSection";
+import MetPlaybookSection from "./components/MetPlaybookSection";
 import HeroSection from "./components/HeroSection";
 import PhotoGallerySection from "./components/PhotoGallerySection";
 import ReviewShowcaseSection from "./components/ReviewShowcaseSection";
@@ -41,6 +42,7 @@ export default function HomePage(): JSX.Element {
       <AnticipatoryActionBriefSection isEnglish={isEnglish} />
       <ChapterOverviewSection isEnglish={isEnglish} />
       <GamesSection isEnglish={isEnglish} />
+      <MetPlaybookSection isEnglish={isEnglish} />
       <CitizenScienceSection isEnglish={isEnglish} />
       <StatsSection isEnglish={isEnglish} />
       <StudentReachMapSection isEnglish={isEnglish} />
