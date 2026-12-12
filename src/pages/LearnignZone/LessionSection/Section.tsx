@@ -1,5 +1,5 @@
 ﻿import { useState, type JSX } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import SiteFooter from "../../../components/Shared/SiteFooter";
 import TopNav from "../../../components/Shared/TopBar";
@@ -381,31 +381,54 @@ export default function ChapterDialoguePreview(): JSX.Element {
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
       <TopNav title={isEnglish ? "Chapter 1: Story" : "অধ্যায় ১: গল্প"} />
-      <main className="site-container w-full flex-1 px-4 pb-16 pt-8 sm:px-6 lg:px-8 lg:pt-10">
-        <header className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[.16em] text-red-600">
-              {isEnglish ? "CHAPTER 1 · STORY" : "অধ্যায় ১ · গল্প"}
-            </p>
-            <h1 className="mt-1 text-2xl font-black text-red-950 sm:text-3xl">
-              {isEnglish
-                ? "The Weather and Climate Story"
-                : "আবহাওয়া ও জলবায়ুর গল্প"}
-            </h1>
+      <header className="relative overflow-hidden border-b border-red-100 bg-linear-to-br from-red-50 via-orange-50/60 to-amber-50/40">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-amber-200/30 blur-3xl"
+        />
+        <div className="site-container relative px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+          <Link
+            to={{
+              pathname: isEnglish ? "/en" : "/",
+              hash: "#chapter-overview",
+            }}
+            className="inline-flex items-center gap-1.5 rounded-full text-sm font-semibold text-red-700 transition hover:text-red-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+          >
+            <ArrowLeft size={15} aria-hidden="true" />
+            {isEnglish ? "All chapters" : "সব অধ্যায়"}
+          </Link>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-sm font-bold uppercase tracking-[.16em] text-red-600">
+                {isEnglish ? "CHAPTER 1 · STORY" : "অধ্যায় ১ · গল্প"}
+              </p>
+              <h1 className="mt-1 text-[28px] font-black leading-tight text-red-950 sm:text-4xl">
+                {isEnglish
+                  ? "The Weather and Climate Story"
+                  : "আবহাওয়া ও জলবায়ুর গল্প"}
+              </h1>
+              <p className="mt-2 text-base leading-relaxed text-slate-600">
+                {isEnglish
+                  ? "Join King Krishnachandra, Gopal Bhar and the Minister to find out what weather and climate are, and how they differ."
+                  : "রাজা কৃষ্ণচন্দ্র, গোপাল ভাঁড় আর মন্ত্রীর মজার গল্পে জেনে নাও আবহাওয়া আর জলবায়ু কী, আর এদের পার্থক্য কোথায়।"}
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <p className="rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-red-800 shadow-sm ring-1 ring-red-100">
+                {isEnglish
+                  ? `Scene ${scene.sceneEn} / 3`
+                  : `দৃশ্য ${scene.scene} / ৩`}
+              </p>
+              <p className="rounded-full bg-white/80 px-4 py-2 text-sm font-bold text-red-800 shadow-sm ring-1 ring-red-100">
+                {isEnglish
+                  ? `Dialogue ${activeIndex + 1} / ${scene.dialogues.length}`
+                  : `সংলাপ ${activeIndex + 1} / ${scene.dialogues.length}`}
+              </p>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <p className="rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-red-800">
-              {isEnglish
-                ? `Scene ${scene.sceneEn} / 3`
-                : `দৃশ্য ${scene.scene} / ৩`}
-            </p>
-            <p className="rounded-full bg-red-50 px-4 py-2 text-sm font-bold text-red-800">
-              {isEnglish
-                ? `Dialogue ${activeIndex + 1} / ${scene.dialogues.length}`
-                : `সংলাপ ${activeIndex + 1} / ${scene.dialogues.length}`}
-            </p>
-          </div>
-        </header>
+        </div>
+      </header>
+      <main className="site-container w-full flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8">
 
         <div className="overflow-hidden rounded-2xl border border-red-100 bg-white p-2 shadow-[0_14px_40px_rgba(127,29,29,0.10)] sm:rounded-3xl sm:p-4">
           <div className="relative isolate aspect-video overflow-hidden rounded-xl bg-slate-200 sm:rounded-2xl">
