@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import anticipatoryActionImage from "../../../assets/images/anticipatory-action-cutout.png";
+import anticipatoryActionImage from "../../../assets/images/anticipatory-action-cutout.webp";
 
 export default function AnticipatoryActionBriefSection({
   isEnglish,
@@ -59,6 +59,8 @@ export default function AnticipatoryActionBriefSection({
           <div className="absolute h-72 w-72 rounded-full border border-red-200/70 sm:h-[22rem] sm:w-[22rem]" />
           <img
             src={anticipatoryActionImage}
+            loading="lazy"
+            decoding="async"
             alt={
               isEnglish
                 ? "A friendly weather station illustration with a smiling sun and cloud"
