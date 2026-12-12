@@ -1,4 +1,4 @@
-﻿import { useState, type JSX } from "react";
+﻿import { useEffect, useState, type JSX } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
 import SiteFooter from "../../../components/Shared/SiteFooter";
@@ -416,6 +416,30 @@ export default function ChapterDialoguePreview(): JSX.Element {
   };
   const formatNumber = (value: number) =>
     new Intl.NumberFormat(isEnglish ? "en-US" : "bn-BD").format(value);
+  const isLastLine =
+    chapterIndex === chapterScenes.length - 1 &&
+    activeIndex === scene.dialogues.length - 1;
+
+  // Left/right arrow keys step through the lines (not past the last one, which
+  // only the button leaves), except while typing or with a modifier key held.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+        return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("input, textarea, select, [contenteditable='true']"))
+        return;
+      if (event.key === "ArrowRight" && !isLastLine) {
+        event.preventDefault();
+        moveNext();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        movePrevious();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  });
 
   return (
     <div className="flex min-h-screen flex-col bg-gray-50">
@@ -499,6 +523,9 @@ export default function ChapterDialoguePreview(): JSX.Element {
               {isEnglish ? "Dialogue" : "সংলাপ"}{" "}
               {formatNumber(activeIndex + 1)} /{" "}
               {formatNumber(scene.dialogues.length)}
+              <span className="ml-2 hidden font-normal text-slate-400 lg:inline">
+                {isEnglish ? "(use ← → keys)" : "(← → কী চাপো)"}
+              </span>
             </p>
           </div>
           <div className="@container relative isolate aspect-video overflow-hidden rounded-xl bg-slate-200 sm:rounded-2xl">
