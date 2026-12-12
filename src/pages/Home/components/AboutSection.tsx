@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import childrenLearningImage from "../../../assets/images/home-about.jpeg";
-import weatherCloudSunSticker from "../../../assets/images/weather-cloud-sun-sticker.png";
+import weatherCloudSunSticker from "../../../assets/images/weather-cloud-sun-sticker.webp";
 
 export default function AboutSection({ isEnglish }: { isEnglish: boolean }) {
   return (
@@ -12,6 +12,8 @@ export default function AboutSection({ isEnglish }: { isEnglish: boolean }) {
         <div className="relative mx-auto flex min-h-[300px] w-full max-w-[760px] items-center justify-center sm:min-h-[390px] lg:max-w-[660px]">
           <img
             src={childrenLearningImage}
+            loading="lazy"
+            decoding="async"
             alt={
               isEnglish
                 ? "Children learning through weather observation"
@@ -22,12 +24,16 @@ export default function AboutSection({ isEnglish }: { isEnglish: boolean }) {
           <img
             src={weatherCloudSunSticker}
             alt=""
+            loading="lazy"
+            decoding="async"
             aria-hidden="true"
             className="absolute right-[2%] top-[3%] z-20 w-28 animate-float-delayed object-contain sm:right-[5%] sm:top-[5%] sm:w-40"
           />
           <img
             src={weatherCloudSunSticker}
             alt=""
+            loading="lazy"
+            decoding="async"
             aria-hidden="true"
             className="absolute bottom-[5%] left-[1%] z-20 w-20 animate-float object-contain sm:bottom-[8%] sm:left-[4%] sm:w-28"
           />

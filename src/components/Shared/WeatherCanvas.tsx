@@ -80,12 +80,24 @@ export default function WeatherCanvas() {
     resize();
     const observer = new ResizeObserver(resize);
     observer.observe(parent);
+
+    // Only animate while the hero is on screen: a loop running behind the
+    // rest of the page makes scrolling stutter on phones.
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !frameId) {
+        frameId = window.requestAnimationFrame(draw);
+      } else if (!entry.isIntersecting && frameId) {
+        window.cancelAnimationFrame(frameId);
+        frameId = 0;
+      }
+    });
     if (reducedMotion) draw(0);
-    else frameId = window.requestAnimationFrame(draw);
+    else visibility.observe(parent);
 
     return () => {
       window.cancelAnimationFrame(frameId);
       observer.disconnect();
+      visibility.disconnect();
     };
   }, []);
 

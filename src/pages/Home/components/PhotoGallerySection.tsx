@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { JSX } from "react";
 import { X } from "lucide-react";
 import axiosPublic from "../../../hooks/axiosPublic";
+import { useInView } from "../../../hooks/useInView";
 import { resolveMediaUrl } from "../../../utils/media";
 
 const PAGE_SIZE = 9;
@@ -18,6 +19,8 @@ export default function PhotoGallerySection({
   isEnglish: boolean;
 }): JSX.Element {
   const [images, setImages] = useState<GalleryImage[]>([]);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const marqueeInView = useInView(marqueeRef);
   const [isLoading, setIsLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
   const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
@@ -82,6 +85,7 @@ export default function PhotoGallerySection({
                   src={resolveMediaUrl(image.imageUrl)}
                   alt=""
                   loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
                 />
@@ -146,7 +150,8 @@ export default function PhotoGallerySection({
       </div>
       {images.length > 0 ? (
         <div
-          className={`gallery-marquee space-y-4 md:space-y-5 ${isLoading ? "opacity-60" : ""}`}
+          ref={marqueeRef}
+          className={`gallery-marquee space-y-4 md:space-y-5 ${isLoading ? "opacity-60" : ""} ${marqueeInView ? "" : "is-offscreen"}`}
           aria-label={
             isEnglish ? "MET Club photo gallery" : "মেট ক্লাবের ফটো গ্যালারি"
           }

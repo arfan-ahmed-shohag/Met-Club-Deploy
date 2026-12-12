@@ -1,12 +1,30 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import coverVideo from "../../../assets/videos/Drone shot for cover.mp4";
 import WeatherCanvas from "../../../components/Shared/WeatherCanvas";
+import { useInView } from "../../../hooks/useInView";
 
 export default function HeroSection({ isEnglish }: { isEnglish: boolean }) {
   const t = (bangla: string, english: string) => (isEnglish ? english : bangla);
+  const heroRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const heroInView = useInView(heroRef);
+
+  // Stop decoding the background video while the hero is scrolled away.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (heroInView) video.play().catch(() => {});
+    else video.pause();
+  }, [heroInView]);
+
   return (
-    <main className="relative flex flex-1 items-center overflow-hidden isolate">
+    <main
+      ref={heroRef}
+      className="relative flex flex-1 items-center overflow-hidden isolate"
+    >
       <video
+        ref={videoRef}
         autoPlay
         loop
         muted
@@ -71,7 +89,7 @@ export default function HeroSection({ isEnglish }: { isEnglish: boolean }) {
         </div>
         <div className="relative mx-auto w-full max-w-[520px] animate-float">
           <div className="absolute -inset-5 rounded-[2.5rem] bg-red-400/20 blur-3xl" />
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/40 bg-white/90 p-5 shadow-2xl shadow-black/30 backdrop-blur-xl sm:p-7">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/40 bg-white/90 p-5 shadow-2xl shadow-black/30 sm:p-7">
             <div className="flex items-center justify-between border-b border-red-100 pb-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[.18em] text-red-500">
