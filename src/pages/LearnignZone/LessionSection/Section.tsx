@@ -386,7 +386,7 @@ export default function ChapterDialoguePreview(): JSX.Element {
           aria-hidden="true"
           className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-amber-200/30 blur-3xl"
         />
-        <div className="site-container relative px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <div className="site-container relative px-4 py-5 sm:px-6 lg:px-8">
           <Link
             to={{
               pathname: isEnglish ? "/en" : "/",
@@ -397,8 +397,8 @@ export default function ChapterDialoguePreview(): JSX.Element {
             <ArrowLeft size={15} aria-hidden="true" />
             {isEnglish ? "All chapters" : "সব অধ্যায়"}
           </Link>
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
+          <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[.16em] text-red-600">
                 {isEnglish ? "CHAPTER 1 · STORY" : "অধ্যায় ১ · গল্প"}
               </p>
@@ -428,10 +428,11 @@ export default function ChapterDialoguePreview(): JSX.Element {
           </div>
         </div>
       </header>
-      <main className="site-container w-full flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-8 lg:pt-8">
+      <main className="site-container w-full flex-1 px-4 pb-16 pt-5 sm:px-6 lg:px-8">
 
-        <div className="overflow-hidden rounded-2xl border border-red-100 bg-white p-2 shadow-[0_14px_40px_rgba(127,29,29,0.10)] sm:rounded-3xl sm:p-4">
-          <div className="relative isolate aspect-video overflow-hidden rounded-xl bg-slate-200 sm:rounded-2xl">
+        {/* Sized so the header, comic and buttons fit in the window on desktop. */}
+        <div className="mx-auto w-full max-w-[min(72rem,max(36rem,calc((100dvh_-_26rem)*16/9_+_2rem)))] overflow-hidden rounded-2xl border border-red-100 bg-white p-2 shadow-[0_14px_40px_rgba(127,29,29,0.10)] sm:rounded-3xl sm:p-4">
+          <div className="@container relative isolate aspect-video overflow-hidden rounded-xl bg-slate-200 sm:rounded-2xl">
             <img
               src={scene.image}
               alt={
@@ -463,7 +464,7 @@ export default function ChapterDialoguePreview(): JSX.Element {
                 className="relative z-10 flex min-h-28 items-center justify-center border-[2.5px] border-slate-900 bg-white py-5 text-center text-slate-950 shadow-[0_4px_10px_rgba(15,23,42,.14)] sm:min-h-32 sm:py-6"
               >
                 <p
-                  className={`${bubbleTextPosition[current.character]} w-full px-[12%] text-[clamp(12px,1.1vw,17px)] font-medium leading-[1.4] tracking-normal wrap-anywhere`}
+                  className={`${bubbleTextPosition[current.character]} w-full px-[12%] text-[clamp(12px,1.15cqw,17px)] font-medium leading-[1.4] tracking-normal wrap-anywhere`}
                 >
                   {isEnglish ? scene.dialoguesEn[activeIndex] : current.text}
                 </p>
