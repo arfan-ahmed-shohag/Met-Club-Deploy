@@ -318,6 +318,31 @@ const bubbleTextPosition: Record<Dialogue["character"], string> = {
   minister: "translate-y-1",
 };
 
+const speakers: Record<
+  Dialogue["character"],
+  {
+    name: { bn: string; en: string };
+    initial: { bn: string; en: string };
+    avatar: string;
+  }
+> = {
+  king: {
+    name: { bn: "রাজা কৃষ্ণচন্দ্র", en: "King Krishnachandra" },
+    initial: { bn: "রা", en: "K" },
+    avatar: "bg-amber-100 text-amber-800",
+  },
+  gopal: {
+    name: { bn: "গোপাল ভাঁড়", en: "Gopal Bhar" },
+    initial: { bn: "গো", en: "G" },
+    avatar: "bg-orange-100 text-orange-800",
+  },
+  minister: {
+    name: { bn: "মন্ত্রী", en: "The Minister" },
+    initial: { bn: "ম", en: "M" },
+    avatar: "bg-sky-100 text-sky-800",
+  },
+};
+
 // The story player's width, shared by the header so the two line up. Sized so
 // the header, scene tabs, comic and buttons fit in the window on desktop.
 const playerWidth =
@@ -526,15 +551,37 @@ export default function ChapterDialoguePreview(): JSX.Element {
             ))}
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={restart}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 font-bold text-slate-600 transition hover:bg-slate-100"
+            <p
+              aria-live="polite"
+              className="flex min-w-0 items-center gap-2.5 text-sm text-slate-600"
             >
-              <RotateCcw size={17} aria-hidden="true" />
-              {isEnglish ? "Start again" : "আবার শুরু"}
-            </button>
+              <span
+                aria-hidden="true"
+                className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-black ring-2 ring-white shadow-sm ${speakers[current.character].avatar}`}
+              >
+                {isEnglish
+                  ? speakers[current.character].initial.en
+                  : speakers[current.character].initial.bn}
+              </span>
+              <span>
+                <span className="block font-black text-red-950">
+                  {isEnglish
+                    ? speakers[current.character].name.en
+                    : speakers[current.character].name.bn}
+                </span>
+                {isEnglish ? "is speaking" : "বলছে"}
+              </span>
+            </p>
             <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={restart}
+                aria-label={isEnglish ? "Start again" : "আবার শুরু"}
+                title={isEnglish ? "Start again" : "আবার শুরু"}
+                className="inline-flex cursor-pointer items-center rounded-xl px-3 py-2.5 text-slate-600 transition hover:bg-slate-100"
+              >
+                <RotateCcw size={17} aria-hidden="true" />
+              </button>
               <button
                 type="button"
                 onClick={movePrevious}
