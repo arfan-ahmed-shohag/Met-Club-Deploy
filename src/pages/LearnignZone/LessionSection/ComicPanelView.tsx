@@ -58,9 +58,9 @@ function BubbleText({ panel, text }: { panel: ComicPanel; text: string }) {
 }
 
 // One panel of the comic. From md up, the panel fills the player's width (its
-// height follows from the picture) with the line written in its speech bubble. On phones the bubble would be too small to read, so the line
-// goes in a card and the picture below it starts under the bubble, centred on
-// the speaker.
+// height follows from the picture) with the line written in its speech bubble.
+// On phones the bubble would be too small to read, so the line goes in a card
+// and the whole picture below it starts under the bubble.
 export default function ComicPanelView({
   panel,
   isEnglish,
@@ -72,7 +72,7 @@ export default function ComicPanelView({
   const [width, height] = panel.size;
   const text = isEnglish ? panel.text.en : panel.text.bn;
   const kept = 1 - panel.cut / 100;
-  const phoneRatio = Math.min(width / (height * kept), 2);
+  const phoneRatio = width / (height * kept);
 
   return (
     <div key={panel.file} className="motion-safe:animate-[fadeSlideUp_.32s_ease_both]">
@@ -95,12 +95,7 @@ export default function ComicPanelView({
           <img
             src={src}
             alt=""
-            className="absolute bottom-0 max-w-none"
-            style={{
-              height: `${100 / kept}%`,
-              left: `${panel.tailX}%`,
-              transform: `translateX(-${panel.tailX}%)`,
-            }}
+            className="absolute bottom-0 left-0 h-auto w-full"
           />
         </div>
       </div>
