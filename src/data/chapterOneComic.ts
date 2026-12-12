@@ -1,19 +1,13 @@
 // Chapter 1 of the comic book "জ্ঞানের রাজা গোপাল ভাঁড়": "রাজার মুড সুইং"
 // (pages 1-5). Each line of dialogue has its own panel, cut from the book's
-// artwork, whose speech bubbles are empty so the page writes the line itself.
-//
-// Per panel: size is the image's pixel size; bubble is the speech bubble's
-// body as [left, top, width, height] in percent of the panel; cut is the
-// percent of the height above which the bubble ends, for the phone layout that
-// shows the line above the picture instead of inside it.
+// pages with the lettering included; size is the image's pixel size, and the
+// line in both languages is the panel's alt text.
 
 export type ComicSpeaker = "king" | "gopal" | "minister";
 
 export type ComicPanel = {
   file: string;
   size: [number, number];
-  bubble: [number, number, number, number];
-  cut: number;
   speaker: ComicSpeaker;
   text: { bn: string; en: string };
 };
@@ -31,9 +25,7 @@ export const chapterOneScenes: ComicScene[] = [
     panels: [
       {
         file: "panel-01.webp",
-        size: [503, 375],
-        bubble: [2.4, 2.7, 94.8, 33.1],
-        cut: 37.7,
+        size: [1009, 752],
         speaker: "king",
         text: {
           bn: "গোপাল! আজ সকালে ঘুম থেকে উঠেই মনটা কেমন যেন আকুপাকু করছে। আচ্ছা, মানুষ প্রতিদিন সকালে উঠেই কেন এমন হাঁ করে আকাশের দিকে তাকায় বলো তো?",
@@ -42,9 +34,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-02.webp",
-        size: [500, 375],
-        bubble: [2.6, 2.7, 95, 33.3],
-        cut: 38,
+        size: [1003, 752],
         speaker: "gopal",
         text: {
           bn: "মহারাজ, আসলে আমরা অজান্তেই প্রতিদিন সকালে প্রকৃতির সবচেয়ে বড় ‘স্ট্যাটাস আপডেট’ খুঁজি! আর সেটা হলো—আবহাওয়া!",
@@ -53,9 +43,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-03.webp",
-        size: [503, 350],
-        bubble: [4, 2.3, 93.2, 32],
-        cut: 36.3,
+        size: [1009, 702],
         speaker: "minister",
         text: {
           bn: "হা হা হা! মহারাজ! এই মূর্খ ভাঁড় কী বুঝবে? আবহাওয়া হলো গ্রহ-নক্ষত্রের এক জটিল মহাজাগতিক গেম! যা আমার মতো প্লেয়ার ছাড়া কেউ বুঝতেই পারবে না!",
@@ -64,9 +52,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-04.webp",
-        size: [500, 350],
-        bubble: [2.4, 2.3, 94.6, 33.1],
-        cut: 37.4,
+        size: [1003, 702],
         speaker: "gopal",
         text: {
           bn: "ওহ মন্ত্রী মশাই! গেম তো আপনি ভালোই খেলেন, তবে সেটা প্রকৃতির গেম নয়, শুধুই মন ভোলানো কথার গেম!",
@@ -75,9 +61,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-05.webp",
-        size: [1016, 247],
-        bubble: [4.7, 2.8, 90.4, 36.8],
-        cut: 41.7,
+        size: [2035, 497],
         speaker: "minister",
         text: {
           bn: "কী বললে তুমি! এই যে আমি দূরবীণ দিয়ে আবহাওয়া মাপছি— এই দেখো, পরিষ্কার দেখা যাচ্ছে—",
@@ -86,9 +70,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-06.webp",
-        size: [1017, 283],
-        bubble: [3.6, 2.5, 92.6, 36.7],
-        cut: 41.2,
+        size: [2036, 568],
         speaker: "gopal",
         text: {
           bn: "আরে মন্ত্রী মশাই! দূরবীণটা তো উল্টো ধরে নিজের পায়ের চটি জুতো দেখছেন! মহারাজ, ওনার ভুলভাল দূরবীণ ছাড়ুন। একদম সোজা কথায়—কোনো একটা নির্দিষ্ট জায়গার, অল্প সময়ের (যেমন কয়েক দিনের) রোদ, বৃষ্টি, বাতাস আর গরমের অবস্থাই হলো আবহাওয়া।",
@@ -97,9 +79,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-07.webp",
-        size: [501, 427],
-        bubble: [2.4, 2.3, 94.6, 29.3],
-        cut: 33.6,
+        size: [1004, 857],
         speaker: "king",
         text: {
           bn: "বলো কী! তার মানে এই যে এখন একটু মিষ্টি বাতাস বয়ে এসে আমার রাজকীয় গোঁফটা নাড়িয়ে দিল, এটাও আবহাওয়া?",
@@ -108,9 +88,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-08.webp",
-        size: [501, 427],
-        bubble: [2.6, 2.6, 94.8, 29],
-        cut: 33.6,
+        size: [1004, 857],
         speaker: "gopal",
         text: {
           bn: "একশো বার মহারাজ! এটাই তো আবহাওয়ার আসল ক্যারিশমা!",
@@ -119,9 +97,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-09.webp",
-        size: [501, 372],
-        bubble: [3.8, 2.7, 92.8, 32.3],
-        cut: 36.9,
+        size: [1005, 747],
         speaker: "king",
         text: {
           bn: "বাহ্! দারুণ তো! এই জানলা দিয়ে বাইরে দেখো, কী কড়া রোদ উঠেছে! উফ, আজ আমি শিকারে যাবই যাব। মন্ত্রী, জলদি তলোয়ার আনো, শিকারে যাব! আজ কিন্তু কোনো ছাতা-টাতা লাগবে না!",
@@ -130,9 +106,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-10.webp",
-        size: [501, 372],
-        bubble: [2.6, 2.7, 94.2, 32.3],
-        cut: 36.9,
+        size: [1004, 747],
         speaker: "minister",
         text: {
           bn: "জো হুকুম মহারাজ! এই যে আপনার তলোয়ার! আমার গণনানুযায়ী আজ সূর্যদেব আপনার ওপর ২০০% খুশি। বৃষ্টির কোনো চান্সই নেই, গ্যারান্টি!",
@@ -146,9 +120,7 @@ export const chapterOneScenes: ComicScene[] = [
     panels: [
       {
         file: "panel-11.webp",
-        size: [1015, 318],
-        bubble: [4.1, 1.9, 91.2, 28],
-        cut: 31.9,
+        size: [2032, 639],
         speaker: "king",
         text: {
           bn: "একি রে! এইমাত্র না কড়া রোদ ছিল? আকাশটা হঠাৎ এমন কুচকুচে অন্ধকার হয়ে গেল কেন? ওরে বাপরে, তীরের মতো বৃষ্টি নামল যে! জলদি ছাতা আনো!",
@@ -157,9 +129,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-12.webp",
-        size: [1015, 318],
-        bubble: [2.4, 2.8, 94.8, 23.6],
-        cut: 28.4,
+        size: [2032, 640],
         speaker: "gopal",
         text: {
           bn: "মহারাজ, এটাই তো আবহাওয়ার আসল খেলা! প্রকৃতির এই ক্ষণে ক্ষণে বদলে যাওয়া বা ‘মুড সুইং’ করাই হলো আবহাওয়া! মন্ত্রী মশাই, আপনার রেশমি শালটা মাথায় দিন, নইলে ভিজে তো চপ হয়ে যাবেন!",
@@ -168,9 +138,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-13.webp",
-        size: [505, 430],
-        bubble: [3, 3.7, 93.5, 30.5],
-        cut: 36.2,
+        size: [1012, 863],
         speaker: "king",
         text: {
           bn: "ওরে বাপরে! ঠান্ডা লেগে তো আমার হাঁচি শুরু হয়ে গেল! মুকুট বেয়ে জল পড়ছে! মন্ত্রী, তোমার ওই গণনায় কি কোনো ভুল ছিল?",
@@ -179,9 +147,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-14.webp",
-        size: [502, 430],
-        bubble: [2.8, 3.7, 94.2, 30.7],
-        cut: 36.4,
+        size: [1007, 863],
         speaker: "minister",
         text: {
           bn: "মহারাজ, মেঘেরা যে এভাবে বিনা নোটিশে আকস্মিক হানা দেবে, তা আমি স্বপ্নেও ভাবিনি! আমার গণনার খাতায় মনে হয় ভুল হয়ে গেছে!",
@@ -190,9 +156,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-15.webp",
-        size: [503, 382],
-        bubble: [3.4, 2.9, 93, 27.2],
-        cut: 32.1,
+        size: [1009, 768],
         speaker: "gopal",
         text: {
           bn: "মহারাজ, গণনার হিসাব নয়, আবহাওয়া হলো খুবই চঞ্চল আর খামখেয়ালি। আজ সকালে রোদ দেখে যদি ভাবেন দুপুরেও রোদ থাকবে, তবে কিন্তু বড় ধোঁকা খাবেন! এটা কয়েক মিনিটেই ডিগবাজি খেতে পারে।",
@@ -201,9 +165,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-16.webp",
-        size: [501, 382],
-        bubble: [2.8, 2.9, 94, 27.5],
-        cut: 32.4,
+        size: [1005, 768],
         speaker: "king",
         text: {
           bn: "উফ! রাজসভায় চল আগে! গামছা দিয়ে মাথাটা না মুছলে বাঁচব না। আবহাওয়া যে এত জলদি ডিগবাজি খায়, তা হাড়ে হাড়ে বুঝলাম! কিন্তু গোপাল, আমরা কী করে বুঝবো যে কোনো জায়গার আবহাওয়া ঠিক কেমন?",
@@ -212,9 +174,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-17.webp",
-        size: [1016, 300],
-        bubble: [4.2, 3.7, 91.3, 29.3],
-        cut: 35,
+        size: [2035, 603],
         speaker: "gopal",
         text: {
           bn: "খুব সোজা মহারাজ! আবহাওয়া নির্ণয় করতে মূলত ৫টি জিনিস দেখতে হয়—বায়ুর তাপমাত্রা (কতটা গরম বা ঠান্ডা), বায়ুর চাপ, বাতাস কোন দিকে বইছে, বাতাসে জলীয় বাষ্প কতটুকু (আর্দ্রতা) আর বৃষ্টিপাত হচ্ছে কি না।",
@@ -223,9 +183,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-18.webp",
-        size: [502, 319],
-        bubble: [4.4, 3.1, 91.4, 29.2],
-        cut: 34.3,
+        size: [1008, 641],
         speaker: "minister",
         text: {
           bn: "দাঁড়াও দাঁড়াও! এই যে আমি একটা মাটির ঘটি এনে ছাদের বৃষ্টির জল মেপে ফেলেছি! মহারাজ, আজ আমাদের পুরো রাজ্যের আবহাওয়া একদম ভেজা ভেজা! আমিই এই রাজ্যের সেরা বিজ্ঞানী!",
@@ -234,9 +192,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-19.webp",
-        size: [501, 319],
-        bubble: [2.6, 3.1, 93, 29.2],
-        cut: 34.3,
+        size: [1004, 641],
         speaker: "gopal",
         text: {
           bn: "মন্ত্রী মশাই, আপনি তো শুধু এই প্রাসাদের ছাদের ওপরের টুকু মেপেছেন! আপনি জানেন কি, আমাদের রাজপ্রাসাদে যখন ঝুম বৃষ্টি, ঠিক তিন মাইল দূরের গ্রামে তখন খটখটে রোদ? আবহাওয়া স্থানভেদে বদলে যায়!",
@@ -250,9 +206,7 @@ export const chapterOneScenes: ComicScene[] = [
     panels: [
       {
         file: "panel-20.webp",
-        size: [1015, 517],
-        bubble: [1.2, 31.9, 97.4, 21.3],
-        cut: 55.2,
+        size: [2034, 1037],
         speaker: "king",
         text: {
           bn: "ওফ! মাথাটা পুরো ঘুরেই গেল রে গোপাল! আবহাওয়া যদি এতই চঞ্চল আর স্থানভেদে আলাদা হয়, তবে ভূগোলে যে পড়েছিলাম ‘আমাদের দেশের জলবায়ু মনোরম’—এই ‘জলবায়ু’ জিনিসটা আবার কী? এটা কি আবহাওয়ারই কোনো বড় ভাই?",
@@ -261,9 +215,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-21.webp",
-        size: [500, 326],
-        bubble: [2, 3.1, 95.8, 28.5],
-        cut: 33.6,
+        size: [1002, 654],
         speaker: "gopal",
         text: {
           bn: "সাবাশ মহারাজ! একদম ঠিক জায়গায় ঢিল মেরেছেন। জলবায়ু হলো আবহাওয়ারই বড় ভাই, তবে সে অনেক শান্ত, গম্ভীর আর ধৈর্যশীল! মন্ত্রী মশাই, একটু পাশে সরুন তো, ধুলো উড়বে!",
@@ -272,9 +224,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-22.webp",
-        size: [501, 326],
-        bubble: [2, 3.1, 95.6, 28.8],
-        cut: 33.9,
+        size: [1005, 654],
         speaker: "minister",
         text: {
           bn: "ধুলোর চোটে বিকট হাঁচি দিয়ে আচ্ছো! আহ্‌... এই পুরনো ধুলোমাখা খাতা নিয়ে কোথায় আসছ ভাঁড়?",
@@ -283,9 +233,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-23.webp",
-        size: [1015, 278],
-        bubble: [1.5, 2.9, 96.9, 30.9],
-        cut: 35.8,
+        size: [2033, 558],
         speaker: "gopal",
         text: {
           bn: "মহারাজ, কোনো একটা নির্দিষ্ট এলাকায় সাধারণত ৩০ থেকে ৪০ বছরের আবহাওয়ার যে একটা গড় বা স্থায়ী স্বভাব তৈরি হয়, সেটাই হলো জলবায়ু। এই ধুলোমাখা বুড়ো খাতার ভেতরেই লুকিয়ে আছে আমাদের ৩০-৪০ বছরের আবহাওয়ার রেকর্ড!",
@@ -294,9 +242,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-24.webp",
-        size: [1015, 318],
-        bubble: [1.4, 3.1, 97.1, 29.6],
-        cut: 34.7,
+        size: [2033, 638],
         speaker: "king",
         text: {
           bn: "বল কী! এত বছরের হিসাব? কিন্তু গোপাল, এত জটিল হিসাব সাধারণ মানুষ বুঝবে কীভাবে?",
@@ -305,9 +251,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-25.webp",
-        size: [1015, 544],
-        bubble: [1.4, 33.8, 97, 19.1],
-        cut: 54.9,
+        size: [2033, 1092],
         speaker: "gopal",
         text: {
           bn: "মহারাজ, আমাদের তরুণরা যেভাবে ক্রিকেট বোঝে, সেভাবে বুঝুন। আবহাওয়া যদি হয় কোনো ক্রিকেট ম্যাচের ‘লাইভ স্কোরকার্ড’ (যা প্রতি বলেই বদলে যেতে পারে), তবে জলবায়ু হলো সেই খেলোয়াড়ের পুরো ক্যারিয়ারের ‘ব্যাটিং গড়’!",
@@ -316,9 +260,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-26.webp",
-        size: [498, 330],
-        bubble: [2.2, 3, 95.6, 29.1],
-        cut: 34.1,
+        size: [999, 664],
         speaker: "king",
         text: {
           bn: "ওহ্! বুঝেছি! তার মানে আবহাওয়া বদলাতে কয়েক মিনিট লাগে, কিন্তু জলবায়ু সহজে চেঞ্জ হয় না?",
@@ -327,9 +269,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-27.webp",
-        size: [504, 330],
-        bubble: [2, 3, 95.4, 29.1],
-        cut: 34.1,
+        size: [1010, 664],
         speaker: "gopal",
         text: {
           bn: "বিন্দাস বুঝেছেন মহারাজ! এই দেখুন দেয়ালে ঝুলানো চার্ট—আবহাওয়া হলো স্বল্প সময়ের (৭ দিন) অবস্থা যা দ্রুত বদলায়। আর জলবায়ু হলো ৩০-৪০ বছরের আবহাওয়ার গড় অবস্থা, যা সহজে বদলায় না!",
@@ -338,9 +278,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-28.webp",
-        size: [1015, 285],
-        bubble: [1.4, 3.5, 96.9, 28.1],
-        cut: 33.6,
+        size: [2033, 574],
         speaker: "king",
         text: {
           bn: "সাবাশ গোপাল! তোমার এই স্কোরকার্ডের বুদ্ধি দিয়ে আজ আবহাওয়া আর জলবায়ুর পার্থক্যটা আমার মাথায় একদম পার্মানেন্টলি ঢুকে গেল!",
@@ -349,9 +287,7 @@ export const chapterOneScenes: ComicScene[] = [
       },
       {
         file: "panel-29.webp",
-        size: [1015, 275],
-        bubble: [1.3, 4, 97.1, 29.8],
-        cut: 35.8,
+        size: [2033, 553],
         speaker: "gopal",
         text: {
           bn: "কী বন্ধুরা? কনসেপ্ট ক্রিস্টাল ক্লিয়ার তো?",
