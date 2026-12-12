@@ -2,6 +2,19 @@ import { ArrowUpRight, CheckCircle2, MapPin, Users } from "lucide-react";
 import type { JSX } from "react";
 import { CITIZEN_SCIENCE_URL } from "./homeExtraData";
 
+// One empty text field of the illustrated survey card; `short` for number
+// answers, like the survey's narrower inputs.
+function SurveyField({ label, short = false }: { label: string; short?: boolean }) {
+  return (
+    <div>
+      <p className="text-xs font-bold text-slate-500">{label}</p>
+      <div
+        className={`mt-1.5 h-8 rounded-md border border-slate-200 bg-slate-50 ${short ? "w-1/2" : ""}`}
+      />
+    </div>
+  );
+}
+
 export default function CitizenScienceSection({
   isEnglish,
 }: {
@@ -83,41 +96,44 @@ export default function CitizenScienceSection({
                     {t("পর্যবেক্ষণ", "Observation")}
                   </span>
                 </div>
-                <div className="mt-5 space-y-4">
-                  {[t("বৃষ্টিপাত (মিমি)", "Rainfall (mm)"), t("আবহাওয়ার অবস্থা", "Weather conditions")].map(
-                    (label) => (
-                      <div key={label}>
-                        <p className="text-xs font-bold text-slate-500">{label}</p>
-                        <div className="mt-1.5 h-8 rounded-md border border-slate-200 bg-slate-50" />
-                      </div>
-                    ),
-                  )}
+                {/* The first questions of the real KoboToolbox survey */}
+                <div className="mt-5 space-y-3.5">
+                  <SurveyField label={t("নাম", "Name")} />
+                  <SurveyField label={t("বয়স", "Age")} short />
                   <div>
                     <p className="text-xs font-bold text-slate-500">
-                      {t("পূর্বাভাসের সঙ্গে মিলেছে?", "Matches the forecast?")}
+                      {t("লিঙ্গ", "Gender")}
                     </p>
-                    <div className="mt-2 space-y-2">
+                    <div className="mt-2 space-y-1.5">
                       {[
-                        t("হ্যাঁ", "Yes"),
-                        t("আংশিক", "Partly"),
-                        t("না", "No"),
-                      ].map((district, index) => (
+                        t("পুরুষ", "Male"),
+                        t("নারী", "Female"),
+                        t("অন্যান্য", "Other"),
+                      ].map((option) => (
                         <div
-                          key={district}
+                          key={option}
                           className="flex items-center gap-2 text-sm"
                         >
-                          <span
-                            className={`grid h-4 w-4 place-items-center rounded-full border-2 ${index === 0 ? "border-red-600" : "border-slate-300"}`}
-                          >
-                            {index === 0 && (
-                              <span className="h-1.5 w-1.5 rounded-full bg-red-600" />
-                            )}
-                          </span>
-                          {district}
+                          <span className="h-4 w-4 rounded-full border-2 border-slate-300" />
+                          {option}
                         </div>
                       ))}
                     </div>
                   </div>
+                  <SurveyField
+                    label={t(
+                      "পরিবারের সদস্য সংখ্যা কত?",
+                      "How many people are in your family?",
+                    )}
+                    short
+                  />
+                  <SurveyField
+                    label={t(
+                      "পরিবারের শিশু সদস্য সংখ্যা কত?",
+                      "How many children are in your family?",
+                    )}
+                    short
+                  />
                 </div>
                 <div className="mt-6 flex h-10 items-center justify-center gap-2 rounded-lg bg-red-700 text-sm font-bold text-white">
                   <CheckCircle2 size={16} />
