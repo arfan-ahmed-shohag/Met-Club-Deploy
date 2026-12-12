@@ -1,6 +1,13 @@
 ﻿import { useEffect, useState, type JSX } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { ArrowLeft, ArrowRight, RotateCcw } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarRange,
+  CloudSun,
+  RotateCcw,
+  Wind,
+} from "lucide-react";
 import SiteFooter from "../../../components/Shared/SiteFooter";
 import TopNav from "../../../components/Shared/TopBar";
 import chapterIllustration from "../../../assets/images/chapter-1.1.png";
@@ -343,6 +350,37 @@ const speakers: Record<
   },
 };
 
+// The story's three lessons, shown under the player.
+const takeaways = [
+  {
+    icon: CloudSun,
+    tone: "bg-amber-100 text-amber-700",
+    title: { bn: "আবহাওয়া কী?", en: "What is weather?" },
+    text: {
+      bn: "কোনো নির্দিষ্ট জায়গার অল্প সময়ের (যেমন কয়েক দিনের) রোদ, বৃষ্টি, বাতাস আর তাপমাত্রার অবস্থা।",
+      en: "The sunshine, rain, wind and warmth in a particular place over a short time, such as a few days.",
+    },
+  },
+  {
+    icon: Wind,
+    tone: "bg-sky-100 text-sky-700",
+    title: { bn: "আবহাওয়া বদলায়", en: "Weather keeps changing" },
+    text: {
+      bn: "কয়েক মিনিটেই বদলে যেতে পারে, জায়গাভেদেও আলাদা। বোঝা যায় তাপমাত্রা, বায়ুর চাপ, বাতাসের দিক, আর্দ্রতা আর বৃষ্টিপাত দেখে।",
+      en: "It can change in minutes and differs from place to place. We read it from temperature, air pressure, wind direction, humidity and rainfall.",
+    },
+  },
+  {
+    icon: CalendarRange,
+    tone: "bg-emerald-100 text-emerald-700",
+    title: { bn: "জলবায়ু কী?", en: "What is climate?" },
+    text: {
+      bn: "কোনো এলাকার ৩০–৪০ বছরের আবহাওয়ার গড় অবস্থা, যা সহজে বদলায় না। আবহাওয়া যদি লাইভ স্কোরকার্ড হয়, জলবায়ু হলো ব্যাটিং গড়!",
+      en: "The average weather of an area over 30 years or more, which changes slowly. If weather is the live scorecard, climate is the batting average!",
+    },
+  },
+];
+
 // The story player's width, shared by the header so the two line up. Sized so
 // the header, scene tabs, comic and buttons fit in the window on desktop.
 const playerWidth =
@@ -646,6 +684,48 @@ export default function ChapterDialoguePreview(): JSX.Element {
             </div>
           </div>
         </div>
+        <section
+          aria-labelledby="story-takeaways-title"
+          className={`${playerWidth} mt-10`}
+        >
+          <h2
+            id="story-takeaways-title"
+            className="text-xl font-black text-red-950 sm:text-2xl"
+          >
+            {isEnglish ? "What you learn in this story" : "এই গল্পে যা শিখবে"}
+          </h2>
+          <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            {takeaways.map(({ icon: Icon, tone, title, text }) => (
+              <li
+                key={title.en}
+                className="rounded-2xl border border-red-100 bg-white p-5 shadow-[0_5px_20px_rgba(127,29,29,0.06)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`grid h-11 w-11 place-items-center rounded-xl ${tone}`}
+                >
+                  <Icon size={22} />
+                </span>
+                <h3 className="mt-3 text-lg font-black text-red-950">
+                  {isEnglish ? title.en : title.bn}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  {isEnglish ? text.en : text.bn}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <Link
+            to={{
+              pathname: isEnglish ? "/en" : "/",
+              hash: "#chapter-overview",
+            }}
+            className="mt-6 inline-flex items-center gap-1.5 font-bold text-red-700 transition hover:text-red-900"
+          >
+            {isEnglish ? "Explore more chapters" : "আরও অধ্যায় দেখো"}
+            <ArrowRight size={17} aria-hidden="true" />
+          </Link>
+        </section>
       </main>
       <SiteFooter isEnglish={isEnglish} />
     </div>
