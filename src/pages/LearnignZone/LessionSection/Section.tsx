@@ -12,6 +12,7 @@ import SiteFooter from "../../../components/Shared/SiteFooter";
 import TopNav from "../../../components/Shared/TopBar";
 import {
   chapterOneScenes,
+  comicPanelUrl,
   type ComicSpeaker,
 } from "../../../data/chapterOneComic";
 import ComicPanelView from "./ComicPanelView";
@@ -118,6 +119,15 @@ export default function ChapterDialoguePreview(): JSX.Element {
   const isLastLine =
     chapterIndex === chapterOneScenes.length - 1 &&
     activeIndex === scene.panels.length - 1;
+
+  // Load the panels on either side so the next click shows its picture at once.
+  useEffect(() => {
+    const panels = chapterOneScenes.flatMap((item) => item.panels);
+    const at = panels.indexOf(panel);
+    for (const near of [panels[at + 1], panels[at + 2], panels[at - 1]]) {
+      if (near) new Image().src = comicPanelUrl(near.file);
+    }
+  }, [panel]);
 
   // Left/right arrow keys step through the lines (not past the last one, which
   // only the button leaves), except while typing or with a modifier key held.
