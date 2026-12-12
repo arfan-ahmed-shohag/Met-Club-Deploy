@@ -29,8 +29,8 @@
   },
   {
     "id": 5,
-    "title": "Flood",
-    "image": "/assets/chapters/chapter-5.webp",
+    "title": "Earthquake",
+    "image": "/assets/chapters/earthquake.webp",
     "borderColor": "#f97316",
     "glowColor": "rgba(249,115,22,0.35)"
   },
