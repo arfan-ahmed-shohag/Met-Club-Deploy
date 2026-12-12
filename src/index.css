@@ -1,63 +1,54 @@
 @import "tailwindcss";
 
+/*
+ * Fonts (variable woff2 files from Fontsource, SIL OFL; see public/fonts/NotoSans-OFL.txt).
+ * English and other Latin text: Noto Sans. Bangla: Nirmala UI where Windows has it
+ * installed (it may not be served to other devices), otherwise Noto Sans Bengali,
+ * its free look-alike, so phones, Macs and Linux get the same style.
+ * Noto Sans leaves out U+200C-200D (ZWNJ/ZWJ) so Bangla conjuncts stay in one font.
+ */
 @font-face {
-  font-family: "Nikosh";
-  src: url("./assets/fonts/Nikosh.woff2") format("woff2");
+  font-family: "Noto Sans";
+  src: url("/fonts/NotoSans-Latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  /* Keep the fallback legible on devices without Nirmala UI. */
-  size-adjust: 145%;
-  unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D;
-}
-
-/* The original Windows sans-serif stack used these faces for spaces between Bengali words. */
-@font-face {
-  font-family: "Arial Spaces";
-  src: local("Arial");
-  font-weight: 100 500;
-  unicode-range: U+0020, U+00A0;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+200E-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Arial Spaces";
-  src: local("Arial Bold");
-  font-weight: 600 700;
-  unicode-range: U+0020, U+00A0;
-}
-
-@font-face {
-  font-family: "Arial Spaces";
-  src: local("Arial Black");
-  font-weight: 800 900;
-  unicode-range: U+0020, U+00A0;
-}
-
-@font-face {
-  font-family: "Lato";
-  src: url("/fonts/Lato-Regular.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Noto Sans";
+  src: url("/fonts/NotoSans-LatinExt.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: "Lato";
-  src: url("/fonts/Lato-Italic.woff2") format("woff2");
+  font-family: "Noto Sans";
+  src: url("/fonts/NotoSans-Latin-Italic.woff2") format("woff2");
   font-style: italic;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-200B, U+200E-206F, U+20AC, U+2122,
+    U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Lato";
-  src: url("/fonts/Lato-Bold.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Noto Sans Bengali";
+  src: url("/fonts/NotoSansBengali.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-}
-
-@font-face {
-  font-family: "Lato";
-  src: url("/fonts/Lato-Black.woff2") format("woff2");
-  font-weight: 900;
-  font-display: swap;
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2,
+    U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7,
+    U+200C-200D, U+20B9, U+25CC, U+A8F1;
 }
 
 button:not(:disabled) {
@@ -69,7 +60,7 @@ button:disabled {
 }
 
 @theme {
-  --font-sans: "Lato", "Nirmala UI", "Nikosh", sans-serif;
+  --font-sans: "Noto Sans", "Nirmala UI", "Noto Sans Bengali", sans-serif;
   --color-red-50: #fff7f5;
   --color-red-100: #f9e7e4;
   --color-red-200: #f0d0cb;
@@ -308,10 +299,6 @@ button:disabled {
 .blog-rich-content a {
   color: #9a3324;
   text-decoration: underline;
-}
-
-:root:lang(bn) {
-  --font-sans: "Arial Spaces", "Lato", "Nirmala UI", "Nikosh", sans-serif;
 }
 
 body {
