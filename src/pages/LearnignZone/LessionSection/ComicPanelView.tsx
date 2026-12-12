@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { comicPanelUrl, type ComicPanel } from "../../../data/chapterOneComic";
 
 // The book prints its lines at about this size on its 1055px-wide pages.
@@ -57,10 +57,8 @@ function BubbleText({ panel, text }: { panel: ComicPanel; text: string }) {
   );
 }
 
-// One panel of the comic. From md up, the panel sits in a stage over a blurred
-// copy of itself, as big as the player's width and the window height allow (so
-// the header, comic and buttons fit on screen), with the line written in its
-// speech bubble. On phones the bubble would be too small to read, so the line
+// One panel of the comic. From md up, the panel fills the player's width (its
+// height follows from the picture) with the line written in its speech bubble. On phones the bubble would be too small to read, so the line
 // goes in a card and the picture below it starts under the bubble, centred on
 // the speaker.
 export default function ComicPanelView({
@@ -75,32 +73,15 @@ export default function ComicPanelView({
   const text = isEnglish ? panel.text.en : panel.text.bn;
   const kept = 1 - panel.cut / 100;
   const phoneRatio = Math.min(width / (height * kept), 2);
-  const stage: CSSProperties = { containerType: "size" };
 
   return (
     <div key={panel.file} className="motion-safe:animate-[fadeSlideUp_.32s_ease_both]">
       <div
-        className="relative isolate hidden h-[clamp(18rem,calc(100dvh_-_29rem),42rem)] overflow-hidden rounded-xl bg-amber-100 md:block sm:rounded-2xl"
-        style={stage}
+        className="relative hidden overflow-hidden rounded-xl md:block sm:rounded-2xl"
+        style={{ aspectRatio: `${width} / ${height}` }}
       >
-        <img
-          src={src}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
-        />
-        <div className="absolute inset-0 grid place-items-center p-2">
-          <div
-            className="relative overflow-hidden rounded-lg shadow-[0_10px_30px_rgba(15,23,42,.25)]"
-            style={{
-              width: `min(100cqw - 1rem, (100cqh - 1rem) * ${width / height})`,
-              aspectRatio: `${width} / ${height}`,
-            }}
-          >
-            <img src={src} alt="" className="h-full w-full" />
-            <BubbleText panel={panel} text={text} />
-          </div>
-        </div>
+        <img src={src} alt="" className="h-full w-full" />
+        <BubbleText panel={panel} text={text} />
       </div>
 
       <div className="md:hidden">
