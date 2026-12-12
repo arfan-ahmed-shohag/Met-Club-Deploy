@@ -161,12 +161,12 @@ export default function ChapterDialoguePreview(): JSX.Element {
               {isEnglish ? "All chapters" : "সব অধ্যায়"}
             </Link>
             <p className="mt-2 text-sm font-bold uppercase tracking-[.16em] text-red-600">
-              {isEnglish ? "CHAPTER 1 · STORY" : "অধ্যায় ১ · গল্প"}
+              {isEnglish
+                ? "CHAPTER 1 · GOPAL BHAR, KING OF WISDOM"
+                : "অধ্যায় ১ · জ্ঞানের রাজা গোপাল ভাঁড়"}
             </p>
             <h1 className="mt-1 text-[28px] font-black leading-tight text-red-950 sm:text-4xl">
-              {isEnglish
-                ? "The Weather and Climate Story"
-                : "আবহাওয়া ও জলবায়ুর গল্প"}
+              {isEnglish ? "The King's Mood Swings" : "রাজার মুড সুইং"}
             </h1>
             <p className="mt-2 max-w-3xl text-base leading-relaxed text-slate-600">
               {isEnglish
