@@ -4,6 +4,7 @@ import { chapterThree } from "./chapter-3";
 import { chapterFour } from "./chapter-4";
 import { chapterFive } from "./chapter-5";
 import { chapterSix } from "./chapter-6";
+import { chapterSeven } from "./chapter-7";
 import type { ComicChapter } from "./types";
 
 export * from "./types";
@@ -17,6 +18,7 @@ export const comicChapters: ComicChapter[] = [
   chapterFour,
   chapterFive,
   chapterSix,
+  chapterSeven,
 ];
 
 export const getComicChapter = (id: string | number | undefined) =>
